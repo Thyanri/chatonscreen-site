@@ -117,9 +117,10 @@ header.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; pointer
 .hero .wrap { position: relative; }
 .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(239, 233, 247, 0.06); border: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500; }
 .badge b { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: rgba(255, 205, 176, 0.16); color: var(--peach); font-weight: 700; font-size: 12px; }
-.hero h1 { font-size: var(--t-hero); line-height: 1.0; max-width: 15ch; margin: var(--s5) auto 0; letter-spacing: -0.035em; }
-.rot { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 0 .04em .14em; margin-bottom: -.14em; transition: width .5s cubic-bezier(.7, 0, .25, 1); }
-.rot span { grid-area: 1 / 1; justify-self: start; white-space: nowrap; transition: transform .5s cubic-bezier(.7, 0, .25, 1), opacity .35s ease; }
+.hero h1 { font-size: var(--t-hero); line-height: 1.0; max-width: 18ch; margin: var(--s5) auto 0; letter-spacing: -0.035em; }
+/* the platform word sits on its own line, so changing it never moves the rest of the page */
+.rot { display: grid; justify-items: center; overflow: hidden; padding: 0 .04em .14em; margin-bottom: -.06em; }
+.rot span { grid-area: 1 / 1; white-space: nowrap; transition: transform .5s cubic-bezier(.7, 0, .25, 1), opacity .35s ease; }
 .rot span.out { opacity: 0; transform: translateY(-105%); }
 .rot span.wait { opacity: 0; transform: translateY(105%); transition: none; }
 .rot span::after { content: ''; display: block; height: .09em; margin-top: -.06em; border-radius: 9px; background: var(--c, var(--lav)); opacity: .9; transform-origin: left; }
@@ -308,7 +309,6 @@ footer a:hover { color: var(--text); }
   /* the hero platform word still rotates: it is content, and the motion is short */
   .rot span { transition: transform .5s cubic-bezier(.7, 0, .25, 1), opacity .35s ease !important; }
   .rot span.wait { transition: none !important; }
-  .rot { transition: width .5s cubic-bezier(.7, 0, .25, 1) !important; }
   .rot span:not(.wait):not(.out)::after { animation: underline .45s .25s cubic-bezier(.2, .8, .2, 1) both !important; }
 }
 </style>
@@ -760,14 +760,8 @@ footer a:hover { color: var(--text); }
   setArt(0, false);
   if (rot) {
     var words = rot.children;
-    /* the slot takes the width of the current word, so there is no gap after short names */
-    var fitRot = function (i) { rot.style.width = 'calc(' + words[i].offsetWidth + 'px + .08em)'; };
-    fitRot(0);
-    window.addEventListener('resize', function () { fitRot(ri); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitRot(ri); });
     setInterval(function () {
       var cur = words[ri], next = words[(ri + 1) % words.length];
-      fitRot((ri + 1) % words.length);
       cur.className = 'out';
       next.className = '';
       setTimeout(function () { cur.className = 'wait'; }, 550);
