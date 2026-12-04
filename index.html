@@ -118,20 +118,15 @@ header.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; pointer
 .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(239, 233, 247, 0.06); border: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500; }
 .badge b { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: rgba(255, 205, 176, 0.16); color: var(--peach); font-weight: 700; font-size: 12px; }
 .hero h1 { font-size: var(--t-hero); line-height: 1.0; max-width: 15ch; margin: var(--s5) auto 0; letter-spacing: -0.035em; }
-.rot { display: inline-grid; vertical-align: bottom; }
-.rot span { grid-area: 1 / 1; justify-self: center; white-space: nowrap; transition: opacity .55s var(--ease), transform .55s var(--ease), filter .55s var(--ease); }
-.rot span.out { opacity: 0; transform: translateY(-0.35em); filter: blur(8px); }
-.rot span.wait { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
+.rot { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 0 .04em .14em; margin-bottom: -.14em; transition: width .5s cubic-bezier(.7, 0, .25, 1); }
+.rot span { grid-area: 1 / 1; justify-self: start; white-space: nowrap; transition: transform .5s cubic-bezier(.7, 0, .25, 1), opacity .35s ease; }
+.rot span.out { opacity: 0; transform: translateY(-105%); }
+.rot span.wait { opacity: 0; transform: translateY(105%); transition: none; }
 .rot span::after { content: ''; display: block; height: .09em; margin-top: -.06em; border-radius: 9px; background: var(--c, var(--lav)); opacity: .9; transform-origin: left; }
-.rot span:not(.wait):not(.out)::after { animation: underline .7s var(--ease) both; }
+.rot span:not(.wait):not(.out)::after { animation: underline .45s .25s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes underline { from { transform: scaleX(0); } }
-.art { display: inline-block; transition: opacity .3s var(--ease); }
-.art.fade { opacity: 0; }
+.art { display: inline-block; }
 .art:empty { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .rot span, .rot span.out, .rot span.wait { transform: none; filter: none; transition: opacity .6s linear; }
-  .rot span::after { animation: none !important; }
-}
 .hero .lead { font-size: var(--t-md); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: var(--s5) auto 0; }
 .cta { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: center; margin-top: var(--s6); }
 .hero p { margin-left: auto; margin-right: auto; }
@@ -310,6 +305,11 @@ footer a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .in, .js .bubble { opacity: 1 !important; transform: none !important; filter: none !important; }
+  /* the hero platform word still rotates: it is content, and the motion is short */
+  .rot span { transition: transform .5s cubic-bezier(.7, 0, .25, 1), opacity .35s ease !important; }
+  .rot span.wait { transition: none !important; }
+  .rot { transition: width .5s cubic-bezier(.7, 0, .25, 1) !important; }
+  .rot span:not(.wait):not(.out)::after { animation: underline .45s .25s cubic-bezier(.2, .8, .2, 1) both !important; }
 }
 </style>
 </head>
@@ -754,21 +754,26 @@ footer a:hover { color: var(--text); }
     var t = (ARTS[lang] || ARTS.pt)[i];
     if (art.textContent === t) return;
     if (!animate) { art.textContent = t; return; }
-    art.classList.add('fade');
-    setTimeout(function () { art.textContent = t; art.classList.remove('fade'); }, 300);
+    setTimeout(function () { art.textContent = t; }, 180);
   }
   window.__cntSetArt = function () { setArt(ri, false); };
   setArt(0, false);
   if (rot) {
     var words = rot.children;
+    /* the slot takes the width of the current word, so there is no gap after short names */
+    var fitRot = function (i) { rot.style.width = 'calc(' + words[i].offsetWidth + 'px + .08em)'; };
+    fitRot(0);
+    window.addEventListener('resize', function () { fitRot(ri); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitRot(ri); });
     setInterval(function () {
       var cur = words[ri], next = words[(ri + 1) % words.length];
+      fitRot((ri + 1) % words.length);
       cur.className = 'out';
       next.className = '';
-      setTimeout(function () { cur.className = 'wait'; }, 600);
+      setTimeout(function () { cur.className = 'wait'; }, 550);
       ri = (ri + 1) % words.length;
       setArt(ri, true);
-    }, reduce ? 3200 : 2400);
+    }, 2000);
   }
 
   /* demo chat */
