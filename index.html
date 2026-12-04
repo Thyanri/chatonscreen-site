@@ -12,388 +12,478 @@
 <meta property="og:description" content="Twitch, YouTube, Kick e TikTok numa janela transparente por cima do jogo. Grátis, 6 MB, só você vê.">
 <meta property="og:image" content="https://chatonscreen.xyz/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#120c1f">
+<meta name="theme-color" content="#1a1424">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #120c1f;
-  --bg-2: #1c1230;
-  --card: #1e1533;
-  --line: rgba(227, 214, 255, 0.12);
-  --text: #f3eeff;
-  --muted: #b9adcf;
-  --lilac: #b794ff;
-  --lilac-2: #e3d6ff;
-  --ink: #1c1230;
+  --plum: #1a1424;
+  --plum-2: #211930;
+  --surface: #251c33;
+  --surface-2: #2d2340;
+  --line: rgba(239, 233, 247, 0.09);
+  --line-2: rgba(239, 233, 247, 0.16);
+  --text: #efe9f7;
+  --muted: #a99dbd;
+  --lav: #c9b6ff;
+  --lav-deep: #9d84f0;
+  --peach: #ffcdb0;
+  --ink: #1d1530;
+  --r-lg: 28px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  /* spacing scale, 8 pt base */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  /* type scale, major third (1.25) on 17 px */
+  --t-sm: 14px; --t-base: 17px; --t-md: 21px; --t-lg: 26px;
+  --t-xl: clamp(33px, 4.4vw, 52px);
+  --t-hero: clamp(44px, 7.2vw, 82px);
+  --measure: 60ch;
+  --gutter: 32px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--plum);
   color: var(--text);
-  font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 17px/1.65 Figtree, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-a { color: var(--lilac-2); }
-a:hover { color: #fff; }
-h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: var(--lav); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Figtree, sans-serif; font-weight: 700; margin: 0; letter-spacing: -0.025em; }
+h2 { font-size: var(--t-xl); line-height: 1.06; }
+h3 { font-size: var(--t-md); line-height: 1.3; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s5); }
+/* 12 column grid shared by every section */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s8); align-items: start; }
+.c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c4 { grid-column: span 4; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+.s7 { grid-column: 7 / span 6; } .s8 { grid-column: 8 / span 5; } .s6 { grid-column: 6 / span 7; } .s5 { grid-column: 5 / span 8; }
+.mid { align-items: center; }
 .skip { position: absolute; left: -9999px; }
-.skip:focus { left: 16px; top: 16px; z-index: 10; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
-:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+.skip:focus { left: 16px; top: 16px; z-index: 200; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; border-radius: 6px; }
+kbd { font: 600 0.82em/1 Figtree, system-ui, sans-serif; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line-2); border-bottom-width: 2px; color: var(--text); white-space: nowrap; }
 
 /* nav */
-header.nav { position: sticky; top: 0; z-index: 20; background: rgba(18, 12, 31, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; white-space: nowrap; }
-.brand img { width: 34px; height: 34px; border-radius: 10px; }
-.nav nav { display: flex; gap: 20px; margin-left: auto; }
-.nav nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
-.nav nav a:hover { color: var(--text); }
-.langs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
-.langs button { border: 0; background: none; color: var(--muted); font: 600 13px system-ui, sans-serif; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
-.langs button[aria-pressed="true"] { background: var(--lilac); color: var(--ink); }
+header.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; pointer-events: none; }
+.nav .bar { pointer-events: auto; max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 18px; height: 58px; padding: 0 10px 0 16px; border-radius: 999px; background: rgba(33, 25, 48, 0.62); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border: 1px solid var(--line); transition: background .3s; }
+.nav .wrapper { padding: 0 14px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 18px 'Bricolage Grotesque', sans-serif; white-space: nowrap; }
+.brand img { width: 30px; height: 30px; border-radius: 9px; }
+.nav nav { display: flex; gap: 4px; margin-left: auto; }
+.nav nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; padding: 7px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+.nav nav a:hover { color: var(--text); background: rgba(239, 233, 247, 0.06); }
+.langs { position: relative; display: flex; padding: 3px; border-radius: 999px; background: rgba(239, 233, 247, 0.05); }
+.langs .pill { position: absolute; top: 3px; bottom: 3px; left: 3px; width: 36px; border-radius: 999px; background: var(--lav); transition: transform .4s var(--ease); }
+.langs button { position: relative; width: 36px; border: 0; background: none; color: var(--muted); font: 700 12px Figtree, sans-serif; padding: 6px 0; border-radius: 999px; cursor: pointer; transition: color .3s; }
+.langs button[aria-pressed="true"] { color: var(--ink); }
 
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 700 16px system-ui, sans-serif; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, background .15s, border-color .15s; }
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--lilac); color: var(--ink); }
-.btn-primary:hover { background: var(--lilac-2); color: var(--ink); }
-.btn-ghost { background: none; border: 1.5px solid var(--line); color: var(--text); }
-.btn-ghost:hover { border-color: var(--lilac); color: #fff; }
-.btn svg { width: 20px; height: 20px; flex: none; }
-.nav .btn { min-height: 40px; padding: 0 18px; font-size: 15px; }
+/* buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 700 16px Figtree, sans-serif; text-decoration: none; border: 0; cursor: pointer; transition: transform .25s var(--ease), background .25s, border-color .25s, color .25s; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn-soft { background: rgba(239, 233, 247, 0.06); border: 1px solid var(--line-2); color: var(--text); }
+.btn-soft:hover { background: rgba(239, 233, 247, 0.1); color: var(--text); }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+/* shimmer button (Magic UI) */
+.shimmer { overflow: hidden; isolation: isolate; background: linear-gradient(135deg, #d9caff, var(--lav) 50%, #b39cff); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(201, 182, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.shimmer::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%); transform: translateX(-120%); animation: shimmer 3.8s var(--ease) infinite 1.6s; }
+.shimmer:hover { color: var(--ink); transform: translateY(-2px); }
+@keyframes shimmer { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
 
 /* hero */
-.hero { position: relative; overflow: hidden; padding: 64px 0 80px; background: radial-gradient(80% 60% at 85% 0%, #3a1f6b 0%, rgba(58, 31, 107, 0) 70%); }
-.stripes span { position: absolute; height: 46px; border-radius: 999px; background: var(--lilac); transform: rotate(-35deg); pointer-events: none; }
-.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
-.eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(183, 148, 255, 0.14); color: var(--lilac-2); font-weight: 600; font-size: 14px; margin-bottom: 22px; }
-.hero h1 { font-size: clamp(42px, 6vw, 72px); }
-.hero h1 em { font-style: normal; color: var(--lilac); }
-.hero p.lead { font-size: 20px; color: var(--muted); margin: 22px 0 32px; max-width: 520px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.hero { position: relative; padding: calc(var(--s10) + var(--s4)) 0 var(--s10); text-align: center; overflow: hidden; }
+.aurora { position: absolute; inset: -20% -10% auto; height: 900px; pointer-events: none; filter: blur(80px); opacity: .55; }
+.aurora i { position: absolute; border-radius: 50%; }
+.aurora i:nth-child(1) { width: 520px; height: 420px; left: 12%; top: 8%; background: #5b3fa8; animation: drift1 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { width: 460px; height: 380px; right: 10%; top: 4%; background: #8a5ab8; animation: drift2 30s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { width: 420px; height: 300px; left: 40%; top: 32%; background: #c27b8f; opacity: .55; animation: drift3 34s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(120px, 60px) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-100px, 80px) scale(.9); } }
+@keyframes drift3 { to { transform: translate(-60px, -50px) scale(1.2); } }
+.hero .wrap { position: relative; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(239, 233, 247, 0.06); border: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500; }
+.badge b { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: rgba(255, 205, 176, 0.16); color: var(--peach); font-weight: 700; font-size: 12px; }
+.hero h1 { font-size: var(--t-hero); line-height: 1.0; max-width: 15ch; margin: var(--s5) auto 0; letter-spacing: -0.035em; }
+.rot { display: inline-grid; vertical-align: bottom; }
+.rot span { grid-area: 1 / 1; justify-self: center; white-space: nowrap; transition: opacity .55s var(--ease), transform .55s var(--ease), filter .55s var(--ease); }
+.rot span.out { opacity: 0; transform: translateY(-0.35em); filter: blur(8px); }
+.rot span.wait { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
+.rot span::after { content: ''; display: block; height: .09em; margin-top: -.06em; border-radius: 9px; background: var(--c, var(--lav)); opacity: .9; }
+.hero .lead { font-size: var(--t-md); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: var(--s5) auto 0; }
+.cta { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: center; margin-top: var(--s6); }
+.hero p { margin-left: auto; margin-right: auto; }
+.meta { margin-top: var(--s4); font-size: var(--t-sm); color: var(--muted); }
 .meta a { color: var(--muted); }
+.meta a:hover { color: var(--text); }
 
-/* demo screen */
-.screen { position: relative; aspect-ratio: 16 / 11; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #3b2a6e 0%, #7b5aa6 45%, #d58fb0 78%, #f0b38a 100%); box-shadow: 0 0 0 2px var(--lilac), 0 30px 80px rgba(0, 0, 0, 0.5); user-select: none; -webkit-user-select: none; --bgA: .78; }
-.screen .sun { position: absolute; left: 12%; top: 40%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffe7c2 0%, #ffcf9a 55%, rgba(255, 190, 140, 0) 72%); }
+/* load sequence */
+.in { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+.ready .in { opacity: 1; transform: none; filter: none; transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
+
+/* stage / monitor */
+.stage { position: relative; max-width: 920px; margin: var(--s9) auto 0; }
+.monitor { position: relative; padding: 10px; border-radius: 30px; background: linear-gradient(180deg, #3a2e52, #261d36); box-shadow: 0 60px 120px -40px rgba(10, 4, 24, 0.9), 0 0 0 1px var(--line-2); }
+/* border beam (Magic UI) */
+.monitor::before { content: ''; position: absolute; inset: -1px; border-radius: 31px; padding: 1.5px; background: conic-gradient(from var(--a), transparent 0 70%, var(--peach) 80%, var(--lav) 88%, transparent 96%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: beam 7s linear infinite; pointer-events: none; }
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes beam { to { --a: 360deg; } }
+.monitor .glow { position: absolute; inset: 12% 6% -14%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 182, 255, 0.35), transparent); filter: blur(30px); }
+
+.screen { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #2f2453 0%, #6b4f96 42%, #c788a6 74%, #f2b892 100%); user-select: none; -webkit-user-select: none; --bgA: .7; text-align: left; }
+.screen .sun { position: absolute; left: 14%; top: 36%; width: 19%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff1d8 0%, #ffd3a5 55%, rgba(255, 190, 140, 0) 72%); }
 .screen .h0, .screen .h1, .screen .h2 { position: absolute; left: 0; right: 0; bottom: 0; }
-.screen .h0 { height: 58%; background: #6a4f8f; opacity: .75; clip-path: polygon(0 40%, 12% 22%, 24% 34%, 37% 10%, 52% 30%, 66% 14%, 81% 28%, 100% 16%, 100% 100%, 0 100%); }
-.screen .h1 { height: 44%; background: #3a2a5c; clip-path: polygon(0 34%, 15% 16%, 29% 32%, 44% 8%, 60% 30%, 76% 14%, 100% 30%, 100% 100%, 0 100%); }
-.screen .h2 { height: 24%; background: #211638; clip-path: polygon(0 30%, 25% 12%, 50% 28%, 75% 10%, 100% 26%, 100% 100%, 0 100%); }
-.screen .hud { position: absolute; bottom: 4%; font: 700 clamp(16px, 2.2vw, 26px) 'Space Grotesk', sans-serif; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.screen .h0 { height: 56%; background: #614a8a; opacity: .7; clip-path: polygon(0 40%, 12% 22%, 24% 34%, 37% 10%, 52% 30%, 66% 14%, 81% 28%, 100% 16%, 100% 100%, 0 100%); }
+.screen .h1 { height: 42%; background: #3b2b5e; clip-path: polygon(0 34%, 15% 16%, 29% 32%, 44% 8%, 60% 30%, 76% 14%, 100% 30%, 100% 100%, 0 100%); }
+.screen .h2 { height: 22%; background: #221838; clip-path: polygon(0 30%, 25% 12%, 50% 28%, 75% 10%, 100% 26%, 100% 100%, 0 100%); }
+.screen .hud { position: absolute; bottom: 4.5%; font: 700 clamp(14px, 2vw, 24px) 'Bricolage Grotesque', sans-serif; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
 .screen .hp { left: 4%; } .screen .ammo { right: 4%; }
-.screen .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; }
-.screen .cross::before, .screen .cross::after { content: ''; position: absolute; background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 3px #000; }
-.screen .cross::before { left: 10px; top: 0; width: 2px; height: 22px; }
-.screen .cross::after { top: 10px; left: 0; height: 2px; width: 22px; }
+.screen .cross { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.screen .cross::before, .screen .cross::after { content: ''; position: absolute; background: rgba(255, 255, 255, 0.9); border-radius: 2px; box-shadow: 0 0 3px rgba(0, 0, 0, .6); }
+.screen .cross::before { left: 9px; top: 0; width: 2px; height: 20px; }
+.screen .cross::after { top: 9px; left: 0; height: 2px; width: 20px; }
 
-.overlay { position: absolute; left: 43%; top: 6%; width: 54%; height: 76%; border-radius: 12px; }
-.chat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; overflow: hidden; padding: 4px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px); mask-image: linear-gradient(to bottom, transparent 0, #000 36px); }
-.msg { align-self: flex-end; max-width: 100%; padding: 6px 12px; border-radius: 12px; background: rgba(28, 18, 48, var(--bgA)); color: #fff; font-size: var(--fs, clamp(12px, 1.35vw, 15px)); line-height: 1.4; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); animation: in .25s ease-out both; }
-.msg .pf { display: inline-flex; width: 1.2em; height: 1.2em; border-radius: 4px; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8em; vertical-align: -0.15em; margin-right: 6px; text-shadow: none; }
+.overlay { position: absolute; left: 60%; top: 6%; width: 37%; height: 74%; border-radius: 14px; transition: outline-color .3s, background .3s; outline: 2px dashed transparent; }
+.chat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; overflow: hidden; padding: 6px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px); mask-image: linear-gradient(to bottom, transparent 0, #000 40px); }
+.msg { align-self: flex-end; max-width: 100%; padding: 6px 11px; border-radius: 13px; background: rgba(29, 21, 48, var(--bgA)); backdrop-filter: blur(4px); color: #fff; font-size: var(--fs, clamp(11px, 1.25vw, 14px)); line-height: 1.4; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); animation: pop .5s var(--ease) both; }
+.msg .pf { display: inline-flex; width: 1.25em; height: 1.25em; border-radius: 5px; align-items: center; justify-content: center; font-weight: 800; font-size: 0.78em; vertical-align: -0.18em; margin-right: 6px; text-shadow: none; }
 .msg b { font-weight: 700; }
-.msg.hl { box-shadow: inset 4px 0 0 var(--lilac); }
-.msg .amt { display: inline-block; background: #ffca28; color: #1a1300; font-weight: 800; font-size: 0.8em; padding: 0 6px; border-radius: 5px; margin-right: 6px; text-shadow: none; }
-@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.msg.hl { box-shadow: inset 3px 0 0 var(--lav); }
+.msg .amt { display: inline-block; background: #ffd36b; color: #2a1d00; font-weight: 800; font-size: 0.8em; padding: 0 6px; border-radius: 6px; margin-right: 6px; text-shadow: none; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 
-.overlay .tag, .overlay .grip { display: none; }
-.editing .overlay { outline: 2px dashed var(--lilac); background: rgba(183, 148, 255, 0.14); cursor: move; touch-action: none; }
-.editing .chat { top: 30px; -webkit-mask-image: none; mask-image: none; }
-.editing .overlay .tag { display: block; position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: var(--lilac); color: var(--ink); font: 700 12px system-ui, sans-serif; pointer-events: none; }
-.editing .overlay .grip { display: block; position: absolute; right: -9px; bottom: -9px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: var(--lilac); border: 3px solid var(--ink); cursor: nwse-resize; touch-action: none; }
+.overlay .tag, .overlay .grip { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.editing .overlay { outline-color: var(--lav); background: rgba(201, 182, 255, 0.12); cursor: grab; touch-action: none; }
+.editing .overlay:active { cursor: grabbing; }
+.editing .chat { top: 32px; -webkit-mask-image: none; mask-image: none; }
+.overlay .tag { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: var(--lav); color: var(--ink); font: 700 12px Figtree, sans-serif; }
+.overlay .grip { position: absolute; right: -10px; bottom: -10px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--lav); border: 4px solid #2a2040; cursor: nwse-resize; touch-action: none; }
+.editing .overlay .tag { opacity: 1; }
+.editing .overlay .grip { opacity: 1; pointer-events: auto; }
 
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-.controls .hint { flex: 1 1 100%; margin: 0; color: var(--muted); font-size: 14px; }
-.controls .btn { min-height: 38px; padding: 0 16px; font-size: 14px; }
-.controls .btn[aria-pressed="true"] { background: var(--lilac); color: var(--ink); border-color: var(--lilac); }
-.controls label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.controls input[type="range"] { width: 110px; accent-color: var(--lilac); }
+.dock { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s5); padding: 8px 10px 8px 8px; border-radius: 999px; background: rgba(37, 28, 51, 0.8); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.dock .btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.dock .btn[aria-pressed="true"] { background: var(--lav); color: var(--ink); border-color: var(--lav); }
+.dock label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.dock input[type="range"] { -webkit-appearance: none; appearance: none; width: 96px; height: 6px; border-radius: 9px; background: var(--surface-2); outline-offset: 6px; }
+.dock input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--lav); border: 3px solid var(--plum); cursor: pointer; }
+.dock input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--lav); border: 3px solid var(--plum); cursor: pointer; }
+.hint { margin-top: var(--s3); color: var(--muted); font-size: var(--t-sm); }
 
 /* sections */
-section { padding: 88px 0; }
-.alt { background: var(--bg-2); }
-.section-head { max-width: 660px; margin-bottom: 44px; }
-.section-head h2 { font-size: clamp(32px, 4vw, 46px); }
-.section-head p { color: var(--muted); font-size: 18px; margin: 14px 0 0; }
+section { position: relative; padding: var(--s10) 0; }
+.head p { color: var(--muted); font-size: var(--t-md); line-height: 1.5; margin-top: var(--s4); max-width: 36ch; }
+p { max-width: var(--measure); }
 
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
-.card h3 { font-size: 21px; margin: 14px 0 8px; }
-.grid4 .card h3 { margin-top: 0; }
-.card p { margin: 0; color: var(--muted); font-size: 16px; }
-.icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: rgba(183, 148, 255, 0.16); color: var(--lilac); }
-.icon svg { width: 24px; height: 24px; }
+.tri { grid-column: span 4; }
+.tri .ic { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(201, 182, 255, 0.2), rgba(255, 205, 176, 0.12)); border: 1px solid var(--line); color: var(--lav); margin-bottom: var(--s5); }
+.tri .ic svg { width: 24px; height: 24px; }
+.tri p { color: var(--muted); margin-top: var(--s2); }
 
-.platforms { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
-.pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 600; }
-.pill i { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 14px; }
+/* features as chat feed */
+.sticky { position: sticky; top: var(--s10); }
+.plats { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s6); }
+.plats span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.plats i { display: inline-flex; width: 24px; height: 24px; border-radius: 7px; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 12px; }
+.feed { display: grid; gap: var(--s3); }
+.bubble { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s4) var(--s5) var(--s4) var(--s4); border-radius: 6px 22px 22px 22px; background: var(--surface); border: 1px solid var(--line); }
+.bubble img { width: 36px; height: 36px; border-radius: 11px; flex: none; }
+.bubble h3 { font-size: var(--t-base); }
+.bubble h3 small { font: 500 13px Figtree, sans-serif; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+.bubble p { color: var(--muted); margin-top: var(--s1); }
+.js .bubble { opacity: 0; transform: translateY(16px) scale(.98); filter: blur(6px); }
+.js .feed.seen .bubble { opacity: 1; transform: none; filter: none; transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); transition-delay: calc(var(--i) * 140ms); }
 
-.steps { counter-reset: s; display: grid; gap: 28px; margin-top: 36px; }
-.step { position: relative; padding-left: 64px; }
-.step::before { counter-increment: s; content: counter(s); position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--lilac); color: var(--ink); font: 700 20px 'Space Grotesk', sans-serif; display: flex; align-items: center; justify-content: center; }
-.step h3 { font-size: 22px; margin-bottom: 6px; }
-.step p { margin: 0; color: var(--muted); }
-kbd { font: 600 14px/1 Consolas, monospace; padding: 3px 7px; border-radius: 6px; background: rgba(227, 214, 255, 0.12); border: 1px solid var(--line); color: var(--text); }
-
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-.split img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+/* setup */
+.steps { list-style: none; counter-reset: s; padding: 0; margin: var(--s7) 0 0; display: grid; gap: var(--s6); }
+.steps li { position: relative; padding-left: var(--s8); }
+.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: -2px; width: 40px; height: 40px; border-radius: 13px; background: rgba(201, 182, 255, 0.14); border: 1px solid rgba(201, 182, 255, 0.3); color: var(--lav); font: 700 18px 'Bricolage Grotesque', sans-serif; display: flex; align-items: center; justify-content: center; }
+.steps p { color: var(--muted); margin-top: var(--s1); }
+.shot { position: relative; }
+.shot img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -30px rgba(8, 3, 20, 0.9); }
+.shot::before { content: ''; position: absolute; inset: 8% -6% -6% 10%; z-index: -1; border-radius: 40px; background: radial-gradient(closest-side, rgba(255, 205, 176, 0.22), transparent); filter: blur(30px); }
 
 /* about */
-.about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.about p { color: var(--muted); font-size: 18px; margin: 0 0 16px; }
-.about p strong { color: var(--text); }
-.facts { display: grid; gap: 12px; }
-.fact { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-.fact b { font: 700 28px 'Space Grotesk', sans-serif; color: var(--lilac); min-width: 76px; }
-.fact span { color: var(--muted); font-size: 15px; }
+.body p { color: var(--muted); font-size: var(--t-base); margin-top: var(--s4); }
+.body h2 + p { margin-top: var(--s5); }
+.about .body p strong { color: var(--text); font-weight: 600; }
+.profile { position: relative; padding: var(--s6); border-radius: var(--r-lg); background: linear-gradient(160deg, var(--surface-2), var(--surface)); border: 1px solid var(--line-2); overflow: hidden; }
+.profile .cover { position: absolute; inset: 0 0 auto; height: 96px; background: linear-gradient(120deg, #5b3fa8, #c27b8f 70%, #f2b892); opacity: .85; }
+.profile .av { position: relative; width: 84px; height: 84px; border-radius: 26px; margin-top: 46px; background: var(--plum); border: 4px solid var(--surface-2); display: flex; align-items: center; justify-content: center; font: 700 36px 'Bricolage Grotesque', sans-serif; color: var(--lav); }
+.profile .live { position: absolute; left: 84px; top: 116px; padding: 2px 8px; border-radius: 6px; background: #ff5b7a; color: #fff; font: 800 11px Figtree, sans-serif; }
+.profile h3 { font-size: 24px; margin-top: 14px; }
+.profile .handle { color: var(--muted); font-size: 15px; }
+.profile ul { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
+.profile li { display: flex; gap: 10px; align-items: center; }
+.profile li svg { width: 18px; height: 18px; color: var(--lav); flex: none; }
+.profile .row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* support */
-.support { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.support .lead { color: var(--muted); font-size: 18px; margin: 14px 0 0; }
-.pixcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; text-align: center; }
-.pixcard img { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto 16px; border-radius: 14px; }
-.pixcard .free { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(183, 148, 255, 0.16); color: var(--lilac-2); font-weight: 700; font-size: 13px; margin-bottom: 14px; }
-.pixcard p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
-.pixcard .btn { width: 100%; justify-content: center; }
 .pixnote:empty { display: none; }
-.pixnote { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: rgba(183, 148, 255, 0.1); color: var(--lilac-2); font-size: 15px; }
-.other { margin-top: 26px; }
-.other h3 { font-size: 18px; margin-bottom: 12px; }
-.other ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.other li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); }
-.other li svg { flex: none; width: 22px; height: 22px; color: var(--lilac); margin-top: 2px; }
+.pixnote { margin-top: 18px; padding: 12px 16px; border-radius: var(--r-sm); background: rgba(255, 205, 176, 0.1); border: 1px solid rgba(255, 205, 176, 0.2); color: var(--peach); font-size: 15px; }
+.ways { margin-top: var(--s7); }
+.ways h3 { font-size: var(--t-base); }
+.ways ul { list-style: none; padding: 0; margin: var(--s4) 0 0; display: grid; gap: var(--s3); }
+.ways li { display: flex; gap: 12px; align-items: center; color: var(--muted); }
+.ways li span.ic { display: inline-flex; width: 34px; height: 34px; flex: none; border-radius: 11px; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--line); color: var(--lav); }
+.ways li svg { width: 17px; height: 17px; }
+/* spotlight card (Aceternity) */
+.pixcard { position: relative; padding: var(--s6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line-2); text-align: center; overflow: hidden; --mx: 50%; --my: 0%; }
+.pixcard::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(201, 182, 255, 0.16), transparent 60%); }
+.pixcard > * { position: relative; }
+.pixcard .tagline { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(255, 205, 176, 0.14); color: var(--peach); font-weight: 700; font-size: 13px; }
+.qr { width: 100%; max-width: 236px; margin: 18px auto 20px; padding: 14px; border-radius: 22px; background: #fff; box-shadow: 0 20px 50px -20px rgba(201, 182, 255, 0.5); }
+.qr img { display: block; width: 100%; height: auto; }
+.pixcard .btn { width: 100%; }
+.pixcard p { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.pixcard p b { color: var(--text); }
 
-details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
-details + details { margin-top: 12px; }
-summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; color: var(--lilac); font-size: 24px; line-height: 1; }
-details[open] summary::after { content: '−'; }
-details p { color: var(--muted); margin: 12px 0 0; }
+/* faq accordion */
+.faq { display: grid; gap: var(--s3); }
+.qa { border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .3s, background .3s; }
+.qa[open], .qa.opening { border-color: var(--line-2); background: var(--surface-2); }
+.qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s5); font-weight: 600; font-size: var(--t-base); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary .x { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(201, 182, 255, 0.12); transition: transform .45s var(--ease), background .3s; }
+.qa summary .x::before, .qa summary .x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: var(--lav); }
+.qa summary .x::after { transform: rotate(90deg); }
+.qa[open] summary .x { transform: rotate(45deg); background: rgba(201, 182, 255, 0.22); }
+.qa .ans { padding: 0 var(--s5) var(--s5); color: var(--muted); max-width: var(--measure); }
 
-.final { text-align: center; }
-.final h2 { font-size: clamp(34px, 4.5vw, 52px); }
-.final p { color: var(--muted); font-size: 18px; margin: 16px auto 30px; max-width: 520px; }
-.final .cta { justify-content: center; }
+.final { text-align: center; padding: var(--s10) 0; overflow: hidden; }
+.final .aurora { top: 10%; height: 600px; opacity: .4; }
+.final h2 { position: relative; font-size: var(--t-hero); line-height: 1.02; max-width: 14ch; margin: 0 auto; }
+.final p { position: relative; color: var(--muted); font-size: var(--t-md); line-height: 1.5; margin: var(--s5) auto 0; max-width: 34ch; }
 
-footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 15px; }
+footer { border-top: 1px solid var(--line); padding: var(--s6) 0 var(--s7); color: var(--muted); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 footer a { color: var(--muted); text-decoration: none; }
 footer a:hover { color: var(--text); }
 
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 30; padding: 10px 18px; border-radius: 999px; background: var(--lilac); color: var(--ink); font-weight: 700; transition: opacity .2s, transform .2s; pointer-events: none; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; transform: translate(-50%, 16px) scale(.96); opacity: 0; padding: 11px 20px; border-radius: 999px; background: var(--lav); color: var(--ink); font-weight: 700; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6); transition: opacity .35s var(--ease), transform .35s var(--ease); pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .nav nav { display: none; }
   .langs { margin-left: auto; }
 }
 @media (max-width: 900px) {
-  .hero .wrap, .split, .about, .support { grid-template-columns: minmax(0, 1fr); }
-  .grid3 { grid-template-columns: minmax(0, 1fr); }
-  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  section { padding: 64px 0; }
+  .grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s7); }
+  .grid > * { grid-column: 1 / -1 !important; }
+  .sticky { position: static; }
+  section { padding: var(--s9) 0; }
+  .hero { padding-top: var(--s10); }
 }
 @media (max-width: 560px) {
-  .grid4 { grid-template-columns: minmax(0, 1fr); }
-  .nav .wrap { gap: 12px; }
+  .nav .bar { gap: 10px; padding: 0 6px 0 12px; }
   .brand span { display: none; }
-  .nav .btn { padding: 0 14px; }
-  .overlay { left: 30%; width: 67%; }
+  .nav .btn-sm { padding: 0 13px; }
+  .overlay { left: 42%; width: 55%; }
+  .stage { margin-top: 52px; }
+  .monitor { padding: 6px; border-radius: 22px; }
+  .screen { border-radius: 17px; aspect-ratio: 4 / 3; }
+  .dock { border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .in, .js .bubble { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <a class="skip" href="#conteudo" data-i="skip">Pular para o conteúdo</a>
 
 <header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#"><img src="icon-192.png" alt="" width="34" height="34"><span>Chat na Tela</span></a>
-    <nav aria-label="Menu">
-      <a href="#como-funciona" data-i="nav.how">Como funciona</a>
-      <a href="#recursos" data-i="nav.features">Recursos</a>
-      <a href="#sobre" data-i="nav.about">Sobre</a>
-      <a href="#apoiar" data-i="nav.support">Apoiar</a>
-      <a href="#duvidas" data-i="nav.faq">Dúvidas</a>
-    </nav>
-    <div class="langs" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  <div class="wrapper">
+    <div class="bar">
+      <a class="brand" href="#"><img src="icon-192.png" alt="" width="30" height="30"><span>Chat na Tela</span></a>
+      <nav aria-label="Menu">
+        <a href="#como-funciona" data-i="nav.how">Como funciona</a>
+        <a href="#recursos" data-i="nav.features">Recursos</a>
+        <a href="#sobre" data-i="nav.about">Sobre</a>
+        <a href="#apoiar" data-i="nav.support">Apoiar</a>
+        <a href="#duvidas" data-i="nav.faq">Dúvidas</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Idioma / Language">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn-soft btn-sm" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe" data-i="nav.dl">Baixar</a>
     </div>
-    <a class="btn btn-primary" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe" data-i="nav.dl">Baixar grátis</a>
   </div>
 </header>
 
 <main id="conteudo">
   <section class="hero">
-    <div class="stripes" aria-hidden="true">
-      <span style="width: 340px; right: -60px; top: 40px; opacity: .35"></span>
-      <span style="width: 260px; right: -30px; top: 130px; opacity: .18"></span>
-      <span style="width: 300px; left: -120px; bottom: 30px; opacity: .2"></span>
-    </div>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <div>
-        <span class="eyebrow" data-i="hero.eyebrow">Grátis para streamers</span>
-        <h1 data-i="hero.h1">O chat da sua live <em>por cima do jogo.</em></h1>
-        <p class="lead" data-i="hero.lead">Sem segundo monitor e sem alt-tab. Twitch, YouTube, Kick e TikTok numa janela transparente que só você vê.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
-            <span data-i="hero.dl">Baixar para Windows</span>
-          </a>
-          <a class="btn btn-ghost" href="#apoiar" data-i="hero.support">Apoiar o projeto</a>
-        </div>
-        <p class="meta"><span data-i="hero.meta">6 MB • Windows 10 e 11 • sem instalação</span> • <a href="https://github.com/Thyanri/chat-na-tela/releases" data-i="hero.versions">todas as versões</a></p>
+      <span class="badge in" style="--d:0"><b data-i="hero.free">Grátis</b><span data-i="hero.badge">Feito no Brasil, pra quem faz live</span></span>
+      <h1 class="in" style="--d:1"><span data-i="hero.h1a">Leia o chat da</span> <span class="rot" id="rot" aria-hidden="true"><span style="--c:#a87bff">Twitch</span><span class="wait" style="--c:#ff4d6d">YouTube</span><span class="wait" style="--c:#53fc18">Kick</span><span class="wait" style="--c:#25f4ee">TikTok</span></span><span class="sr" style="position:absolute;left:-9999px">Twitch, YouTube, Kick, TikTok</span> <span data-i="hero.h1b">sem sair do jogo.</span></h1>
+      <p class="lead in" style="--d:2" data-i="hero.lead">Uma janela transparente por cima da tela, que só você vê. Sem segundo monitor, sem alt-tab e sem deixar seu chat esperando.</p>
+      <div class="cta in" style="--d:3">
+        <a class="btn shimmer" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+          <span data-i="hero.dl">Baixar para Windows</span>
+        </a>
+        <a class="btn btn-soft" href="#apoiar" data-i="hero.support">Apoiar o projeto</a>
       </div>
-      <div>
-        <div class="screen" id="screen">
-          <div class="sun"></div><div class="h0"></div><div class="h1"></div><div class="h2"></div>
-          <div class="cross"></div>
-          <div class="hud hp">100</div>
-          <div class="hud ammo">30 / 90</div>
-          <div class="overlay" id="overlay" tabindex="-1">
-            <span class="tag" data-i="try.tag">Modo edição</span>
-            <div class="chat" id="demo-chat" aria-hidden="true"></div>
-            <span class="grip" id="grip" aria-hidden="true"></span>
+      <p class="meta in" style="--d:4"><span data-i="hero.meta">6 MB, Windows 10 e 11, sem instalar.</span> <a href="https://github.com/Thyanri/chat-na-tela/releases" data-i="hero.versions">Ver todas as versões</a></p>
+
+      <div class="stage in" style="--d:5">
+        <div class="monitor">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="screen" id="screen">
+            <div class="sun"></div><div class="h0"></div><div class="h1"></div><div class="h2"></div>
+            <div class="cross"></div>
+            <div class="hud hp">100</div>
+            <div class="hud ammo">30 / 90</div>
+            <div class="overlay" id="overlay">
+              <span class="tag" data-i="try.tag">Modo edição</span>
+              <div class="chat" id="demo-chat" aria-hidden="true"></div>
+              <span class="grip" id="grip" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
-        <div class="controls">
-          <p class="hint" data-i="try.hint">Testa aqui: liga o modo edição, arrasta o chat e puxa o canto pra mudar o tamanho.</p>
-          <button type="button" class="btn btn-ghost" id="edit" aria-pressed="false" data-i="try.edit">Modo edição</button>
-          <label><span data-i="try.font">Letra</span> <input type="range" id="fs" min="11" max="20" value="14"></label>
-          <label><span data-i="try.bg">Fundo</span> <input type="range" id="bga" min="0" max="100" value="78"></label>
+        <div class="dock">
+          <button type="button" class="btn btn-soft" id="edit" aria-pressed="false">Modo edição</button>
+          <label><span data-i="try.font">Letra</span> <input type="range" id="fs" min="10" max="20" value="13"></label>
+          <label><span data-i="try.bg">Fundo</span> <input type="range" id="bga" min="0" max="100" value="70"></label>
         </div>
+        <p class="hint" data-i="try.hint">Pode mexer: liga o modo edição, arrasta o chat e puxa a bolinha do canto.</p>
       </div>
     </div>
   </section>
 
-  <section id="como-funciona" class="alt">
-    <div class="wrap">
-      <div class="section-head">
+  <section id="como-funciona">
+    <div class="wrap grid">
+      <div class="head c12">
         <h2 data-i="how.h2">Feito pra quem faz live com um monitor só.</h2>
         <p data-i="how.p">Ler o chat no celular no meio da partida não dá. O Chat na Tela coloca as mensagens no canto da tela e sai do seu caminho.</p>
       </div>
-      <div class="grid3">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+        <div class="tri">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
           <h3 data-i="how.c1t">Sem alt-tab</h3>
           <p data-i="how.c1p">O chat fica no canto da tela, por cima do jogo. Você lê sem tirar o olho da partida.</p>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 16 2.5-6.5L20 11z"></path></svg></div>
+        <div class="tri">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l6.5 15 2.3-6.2L20 10.5z"></path></svg></div>
           <h3 data-i="how.c2t">O clique vai pro jogo</h3>
           <p data-i="how.c2p">A janela é transparente e não pega o mouse. É como se ela nem estivesse ali.</p>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M3 3l18 18"></path></svg></div>
+        <div class="tri">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M3 3l18 18"></path></svg></div>
           <h3 data-i="how.c3t">Só você vê</h3>
           <p data-i="how.c3p">O chat não aparece na captura do OBS. Seus viewers continuam vendo só o jogo.</p>
         </div>
-      </div>
     </div>
   </section>
 
-  <section id="recursos">
-    <div class="wrap">
-      <div class="section-head">
+  <section id="recursos" style="background: var(--plum-2)">
+    <div class="wrap grid">
+      <div class="head c5 sticky">
         <h2 data-i="feat.h2">Tudo num chat só.</h2>
         <p data-i="feat.p">Sem login e sem chave de API. É só colocar o nome do seu canal.</p>
+        <div class="plats">
+          <span><i style="background:#9146FF;color:#fff">T</i>Twitch</span>
+          <span><i style="background:#FF0033;color:#fff">Y</i>YouTube</span>
+          <span><i style="background:#53FC18;color:#102000">K</i>Kick</span>
+          <span><i style="background:#1d1530;color:#25F4EE;box-shadow:inset 0 0 0 1.5px #25F4EE">♪</i>TikTok</span>
+        </div>
       </div>
-      <div class="platforms">
-        <span class="pill"><i style="background:#9146FF;color:#fff">T</i>Twitch</span>
-        <span class="pill"><i style="background:#FF0033;color:#fff">Y</i>YouTube</span>
-        <span class="pill"><i style="background:#53FC18;color:#0b0b0b">K</i>Kick</span>
-        <span class="pill"><i style="background:#111;color:#25F4EE;box-shadow:inset 0 0 0 1.5px #25F4EE">♪</i>TikTok</span>
-      </div>
-      <div class="grid4">
-        <div class="card"><h3 data-i="feat.1t">Emotes</h3><p data-i="feat.1p">Da própria plataforma e da 7TV, BTTV e FFZ, animados ou parados.</p></div>
-        <div class="card"><h3 data-i="feat.2t">Do seu jeito</h3><p data-i="feat.2p">Tamanho, posição, fonte, cores, transparência e arredondamento.</p></div>
-        <div class="card"><h3 data-i="feat.3t">Edição rápida</h3><p data-i="feat.3p"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd> e você arrasta, redimensiona e encaixa no canto.</p></div>
-        <div class="card"><h3 data-i="feat.4t">Leve</h3><p data-i="feat.4p">Um arquivo de 6 MB. Não pesa no jogo nem na live.</p></div>
-        <div class="card"><h3 data-i="feat.5t">Moderação junto</h3><p data-i="feat.5p">Mensagem apagada pelos mods some do seu chat também.</p></div>
-        <div class="card"><h3 data-i="feat.6t">Destaques</h3><p data-i="feat.6p">Super Chat, bits e subs em destaque. Seu nome marcado quando alguém te chama.</p></div>
-        <div class="card"><h3 data-i="feat.7t">Sem bots</h3><p data-i="feat.7p">Esconde comandos com "!" e bots como Nightbot e StreamElements.</p></div>
-        <div class="card"><h3 data-i="feat.8t">Privado</h3><p data-i="feat.8p">Nada é coletado. Tudo fica no seu computador.</p></div>
+      <div class="feed s6" id="feed">
+        <div class="bubble" style="--i:0"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.1t">Emotes</span></h3><p data-i="feat.1p">Da própria plataforma e da 7TV, BTTV e FFZ, animados ou parados.</p></div></div>
+        <div class="bubble" style="--i:1"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.2t">Do seu jeito</span></h3><p data-i="feat.2p">Tamanho, posição, fonte, cores, transparência e arredondamento.</p></div></div>
+        <div class="bubble" style="--i:2"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.3t">Edição rápida</span></h3><p data-i="feat.3p"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd> e você arrasta, redimensiona e encaixa no canto.</p></div></div>
+        <div class="bubble" style="--i:3"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.5t">Moderação junto</span></h3><p data-i="feat.5p">Mensagem apagada pelos mods some do seu chat também.</p></div></div>
+        <div class="bubble" style="--i:4"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.6t">Destaques</span></h3><p data-i="feat.6p">Super Chat, bits e subs em destaque. Seu nome marcado quando alguém te chama.</p></div></div>
+        <div class="bubble" style="--i:5"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.7t">Sem bots</span></h3><p data-i="feat.7p">Esconde comandos com "!" e bots como Nightbot e StreamElements.</p></div></div>
+        <div class="bubble" style="--i:6"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.4t">Leve</span></h3><p data-i="feat.4p">Um arquivo de 6 MB. Não pesa no jogo nem na live.</p></div></div>
+        <div class="bubble" style="--i:7"><img src="icon-192.png" alt="" width="36" height="36"><div><h3><span data-i="feat.8t">Privado</span></h3><p data-i="feat.8p">Nada é coletado. Tudo fica no seu computador.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap split">
-      <div>
-        <div class="section-head" style="margin-bottom: 0">
-          <h2 data-i="setup.h2">Pronto em 1 minuto.</h2>
-        </div>
-        <div class="steps">
-          <div class="step"><h3 data-i="setup.1t">Baixe e abra</h3><p data-i="setup.1p">Um arquivo só, sem instalar nada.</p></div>
-          <div class="step"><h3 data-i="setup.2t">Coloque o seu canal</h3><p data-i="setup.2p">Preencha as plataformas em que você faz live.</p></div>
-          <div class="step"><h3 data-i="setup.3t">Ajuste e jogue</h3><p data-i="setup.3p">Aperte <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd>, posicione o chat e aperte <kbd>Enter</kbd>.</p></div>
-        </div>
+  <section>
+    <div class="wrap grid mid">
+      <div class="c5">
+        <h2 data-i="setup.h2">Pronto em 1 minuto.</h2>
+        <ol class="steps">
+          <li><h3 data-i="setup.1t">Baixe e abra</h3><p data-i="setup.1p">Um arquivo só, sem instalar nada.</p></li>
+          <li><h3 data-i="setup.2t">Coloque o seu canal</h3><p data-i="setup.2p">Preencha as plataformas em que você faz live.</p></li>
+          <li><h3 data-i="setup.3t">Ajuste e jogue</h3><p data-i="setup.3p">Aperte <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd>, posicione o chat e aperte <kbd>Enter</kbd>.</p></li>
+        </ol>
       </div>
-      <img src="configuracoes.webp" width="860" height="840" alt="" loading="lazy" data-i-alt="setup.alt">
+      <div class="shot s7"><img src="configuracoes.webp" width="860" height="840" alt="" loading="lazy" data-i-alt="setup.alt"></div>
     </div>
   </section>
 
-  <section id="sobre">
-    <div class="wrap about">
-      <div>
-        <div class="section-head" style="margin-bottom: 24px">
-          <h2 data-i="about.h2">Um projeto de uma pessoa só.</h2>
-        </div>
+  <section id="sobre" style="background: var(--plum-2)">
+    <div class="wrap grid mid">
+      <div class="body c6">
+        <h2 data-i="about.h2">Um projeto de uma pessoa só.</h2>
         <p data-i="about.p1">Oi, eu sou o <strong>Thyan</strong>. Faço live e programo, e criei o Chat na Tela porque eu mesmo precisava dele: jogava com um monitor só e perdia o chat o tempo todo.</p>
         <p data-i="about.p2">É um projeto pessoal, brasileiro e gratuito. O app, as atualizações e este site são feitos por mim.</p>
         <p data-i="about.p3">O código é aberto e todas as versões ficam no GitHub, com o que mudou em cada uma.</p>
-        <div class="cta" style="margin-top: 26px">
-          <a class="btn btn-ghost" href="https://github.com/Thyanri/chat-na-tela/releases">
+      </div>
+      <div class="profile s8">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="av" aria-hidden="true">T</div>
+        <span class="live" aria-hidden="true">LIVE</span>
+        <h3>Thyan</h3>
+        <div class="handle">@ri.thyan</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg><span data-i="about.l1">Criador e único dev do Chat na Tela</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span data-i="about.l2">Brasil</span></li>
+        </ul>
+        <div class="row">
+          <a class="btn btn-soft btn-sm" href="https://github.com/Thyanri/chat-na-tela/releases">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path></svg>
             <span data-i="about.gh">Versões no GitHub</span>
           </a>
-          <a class="btn btn-ghost" href="https://instagram.com/ri.thyan">@ri.thyan</a>
+          <a class="btn btn-soft btn-sm" href="https://instagram.com/ri.thyan">Instagram</a>
         </div>
-      </div>
-      <div class="facts">
-        <div class="fact"><b>100%</b><span data-i="about.f1">grátis, sem anúncio e sem conta</span></div>
-        <div class="fact"><b>6 MB</b><span data-i="about.f2">um arquivo só, sem instalar nada</span></div>
-        <div class="fact"><b>4</b><span data-i="about.f3">plataformas no mesmo chat</span></div>
-        <div class="fact"><b>🇧🇷</b><span data-i="about.f4">feito no Brasil, aberto pra todo mundo</span></div>
       </div>
     </div>
   </section>
 
-  <section id="apoiar" class="alt">
-    <div class="wrap support">
-      <div>
-        <div class="section-head" style="margin-bottom: 0">
+  <section id="apoiar">
+    <div class="wrap grid mid">
+      <div class="c6">
+        <div class="head">
           <h2 data-i="sup.h2">Quer apoiar o projeto?</h2>
-          <p class="lead" data-i="sup.p">O Chat na Tela é e vai continuar grátis. Nada aqui é obrigatório. Mas se o app te ajudou e você sentir no coração de dar uma força, qualquer valor no Pix ajuda a manter o projeto vivo e recebendo atualizações.</p>
+          <p data-i="sup.p">O Chat na Tela é e vai continuar grátis. Nada aqui é obrigatório. Mas se o app te ajudou e você sentir no coração de dar uma força, qualquer valor no Pix ajuda a manter o projeto vivo e recebendo atualizações.</p>
         </div>
         <p class="pixnote" data-i="sup.note"></p>
-        <div class="other">
-          <h3 data-i="sup.otherT">Outras formas de ajudar, que também contam muito:</h3>
+        <div class="ways">
+          <h3 data-i="sup.otherT">Outras formas de ajudar, que também contam muito</h3>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg><span data-i="sup.o1">Dar uma estrela no <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path></svg><span data-i="sup.o2">Mandar o app pra um amigo que faz live</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span data-i="sup.o3">Marcar o <a href="https://instagram.com/ri.thyan">@ri.thyan</a> quando usar na live</span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></span><span data-i="sup.o1">Dar uma estrela no <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path></svg></span><span data-i="sup.o2">Mandar o app pra um amigo que faz live</span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span><span data-i="sup.o3">Marcar o <a href="https://instagram.com/ri.thyan">@ri.thyan</a> quando usar na live</span></li>
           </ul>
         </div>
       </div>
-      <div class="pixcard">
-        <span class="free" data-i="sup.free">Pix • valor livre</span>
-        <img src="pix-qr.svg" width="61" height="61" alt="" data-i-alt="sup.qrAlt">
-        <button type="button" class="btn btn-primary" id="copy-pix">
+      <div class="pixcard s8" id="pixcard">
+        <span class="tagline" data-i="sup.free">Pix com valor livre</span>
+        <div class="qr"><img src="pix-qr.svg" width="61" height="61" alt="" data-i-alt="sup.qrAlt"></div>
+        <button type="button" class="btn shimmer" id="copy-pix">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
           <span data-i="sup.copy">Copiar Pix Copia e Cola</span>
         </button>
@@ -402,48 +492,28 @@ footer a:hover { color: var(--text); }
     </div>
   </section>
 
-  <section id="duvidas">
-    <div class="wrap" style="max-width: 820px">
-      <div class="section-head">
-        <h2 data-i="faq.h2">Dúvidas</h2>
+  <section id="duvidas" style="background: var(--plum-2)">
+    <div class="wrap grid">
+      <h2 class="c4 sticky" data-i="faq.h2">Dúvidas</h2>
+      <div class="faq s5">
+        <details class="qa"><summary><span data-i="faq.1q">O Windows mostrou "O Windows protegeu o computador". É seguro?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.1a">Esse aviso aparece porque o app ainda não tem assinatura digital, que é paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O código é aberto no <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>, e o arquivo é gerado automaticamente a partir dele.</div></details>
+        <details class="qa"><summary><span data-i="faq.2q">O chat aparece na minha live?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.2a">Não. Por padrão o Chat na Tela fica escondido da captura de tela do OBS, então só você vê. Dá para desligar isso nas configurações se você quiser.</div></details>
+        <details class="qa"><summary><span data-i="faq.3q">Funciona com jogo em tela cheia?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.3a">Funciona com o jogo em <b>janela sem bordas</b> (borderless ou "tela cheia em janela"). No modo tela cheia exclusiva, o Windows não deixa nenhuma janela ficar por cima.</div></details>
+        <details class="qa"><summary><span data-i="faq.4q">É grátis mesmo?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.4a">Sim, para uso pessoal. Pode usar nas suas lives à vontade. Só não pode vender nem cobrar pelo app. Apoiar com Pix é opcional e não libera nada a mais: todo mundo tem o app completo.</div></details>
+        <details class="qa"><summary><span data-i="faq.5q">Precisa de login ou de senha da minha conta?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.5a">Não. O app só lê o chat público do canal que você informar. Nada é enviado para nenhum servidor do projeto.</div></details>
+        <details class="qa"><summary><span data-i="faq.6q">Onde vejo as versões novas?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.6a">Todas as versões ficam na página de <a href="https://github.com/Thyanri/chat-na-tela/releases">versões no GitHub</a>, com o que mudou em cada uma. O botão de baixar deste site sempre pega a mais recente.</div></details>
+        <details class="qa"><summary><span data-i="faq.7q">Tem para Mac ou celular?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.7a">Por enquanto só para Windows 10 e 11.</div></details>
       </div>
-      <details>
-        <summary data-i="faq.1q">O Windows mostrou "O Windows protegeu o computador". É seguro?</summary>
-        <p data-i="faq.1a">Esse aviso aparece porque o app ainda não tem assinatura digital, que é paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O código é aberto no <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>, e o arquivo é gerado automaticamente a partir dele.</p>
-      </details>
-      <details>
-        <summary data-i="faq.2q">O chat aparece na minha live?</summary>
-        <p data-i="faq.2a">Não. Por padrão o Chat na Tela fica escondido da captura de tela do OBS, então só você vê. Dá para desligar isso nas configurações se você quiser.</p>
-      </details>
-      <details>
-        <summary data-i="faq.3q">Funciona com jogo em tela cheia?</summary>
-        <p data-i="faq.3a">Funciona com o jogo em <b>janela sem bordas</b> (borderless ou "tela cheia em janela"). No modo tela cheia exclusiva, o Windows não deixa nenhuma janela ficar por cima.</p>
-      </details>
-      <details>
-        <summary data-i="faq.4q">É grátis mesmo?</summary>
-        <p data-i="faq.4a">Sim, para uso pessoal. Pode usar nas suas lives à vontade. Só não pode vender nem cobrar pelo app. Apoiar com Pix é opcional e não libera nada a mais: todo mundo tem o app completo.</p>
-      </details>
-      <details>
-        <summary data-i="faq.5q">Precisa de login ou de senha da minha conta?</summary>
-        <p data-i="faq.5a">Não. O app só lê o chat público do canal que você informar. Nada é enviado para nenhum servidor do projeto.</p>
-      </details>
-      <details>
-        <summary data-i="faq.6q">Onde vejo as versões novas?</summary>
-        <p data-i="faq.6a">Todas as versões ficam na página de <a href="https://github.com/Thyanri/chat-na-tela/releases">versões no GitHub</a>, com o que mudou em cada uma. O botão de baixar deste site sempre pega a mais recente.</p>
-      </details>
-      <details>
-        <summary data-i="faq.7q">Tem para Mac ou celular?</summary>
-        <p data-i="faq.7a">Por enquanto só para Windows 10 e 11.</p>
-      </details>
     </div>
   </section>
 
-  <section class="alt final">
+  <section class="final">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
       <h2 data-i="final.h2">Pare de ler o chat no celular.</h2>
       <p data-i="final.p">Baixe o Chat na Tela e deixe o chat no canto da tela, do seu jeito.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe">
+        <a class="btn shimmer" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
           <span data-i="hero.dl">Baixar para Windows</span>
         </a>
@@ -454,7 +524,7 @@ footer a:hover { color: var(--text); }
 
 <footer>
   <div class="wrap">
-    <span data-i="foot.by">Feito por Thyan • <a href="https://instagram.com/ri.thyan">@ri.thyan</a></span>
+    <span data-i="foot.by">Feito por Thyan, <a href="https://instagram.com/ri.thyan">@ri.thyan</a></span>
     <nav aria-label="Links">
       <a href="https://github.com/Thyanri/chat-na-tela/releases" data-i="foot.versions">Versões</a>
       <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>
@@ -469,44 +539,44 @@ footer a:hover { color: var(--text); }
 <script>
 (function () {
   var PIX = '00020101021126950014BR.GOV.BCB.PIX2573pix-qr.mercadopago.com/instore/ol/v2/AYDVbS7eJ1XCblezggLqsuzD2UZpeTDQFRGC5204000053039865802BR5914Rithyan Araujo6009SAO PAULO62080504mpis63043044';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var T = {
     pt: {
       _title: 'Chat na Tela: o chat da live por cima do jogo',
       _desc: 'App grátis que mostra o chat da Twitch, YouTube, Kick e TikTok numa janela transparente por cima do jogo. Sem segundo monitor, sem alt-tab. Só você vê.',
-      _copied: 'Código Pix copiado!',
+      _copied: 'Código Pix copiado. Valeu demais!',
       _copyFail: 'Não deu pra copiar. Use o QR code.',
-      _done: 'Pronto',
+      _edit: 'Modo edição', _done: 'Pronto',
       _msgs: ['bem-vindos à live!', 'que jogada absurda', 'vim do tiktok', 'agora dá pra ler o chat sem alt-tab', 'GG demais, clutch insano', 'manda um salve!', 'primeira vez aqui, que overlay bonito', 'segue lá no tiktok tbm', 'kkkkk o cara não acreditou'],
-      _amt: 'R$ 10,00'
+      _amt: 'R$ 10,00',
+      'setup.alt': 'Tela de configurações do Chat na Tela, com prévia do chat e os campos de canal da Twitch, YouTube, Kick e TikTok',
+      'sup.qrAlt': 'QR code do Pix para apoiar o Chat na Tela',
+      'sup.note': ''
     },
     en: {
       _title: 'Chat na Tela: your stream chat on top of your game',
       _desc: 'Free app that shows your Twitch, YouTube, Kick and TikTok chat in a transparent window on top of your game. No second monitor, no alt-tab. Only you see it.',
-      _copied: 'Pix code copied!',
+      _copied: 'Pix code copied. Thank you so much!',
       _copyFail: 'Could not copy. Use the QR code.',
-      _done: 'Done',
+      _edit: 'Edit mode', _done: 'Done',
       _msgs: ['welcome to the stream!', 'that play was insane', 'came from tiktok', 'finally reading chat without alt-tab', 'GG, what a clutch', 'shout me out!', 'first time here, nice overlay', 'follow on tiktok too', 'lmao he did not believe it'],
       _amt: '$5.00',
       skip: 'Skip to content',
-      'nav.how': 'How it works', 'nav.features': 'Features', 'nav.about': 'About', 'nav.support': 'Support', 'nav.faq': 'FAQ', 'nav.dl': 'Free download',
-      'hero.eyebrow': 'Free for streamers',
-      'hero.h1': 'Your stream chat <em>on top of your game.</em>',
-      'hero.lead': 'No second monitor, no alt-tab. Twitch, YouTube, Kick and TikTok in a transparent window that only you can see.',
-      'hero.dl': 'Download for Windows',
-      'hero.support': 'Support the project',
-      'hero.meta': '6 MB • Windows 10 and 11 • no install',
-      'hero.versions': 'all versions',
-      'try.tag': 'Edit mode',
-      'try.hint': 'Try it here: turn on edit mode, drag the chat and pull the corner to resize it.',
-      'try.edit': 'Edit mode', 'try.font': 'Text', 'try.bg': 'Background',
+      'nav.how': 'How it works', 'nav.features': 'Features', 'nav.about': 'About', 'nav.support': 'Support', 'nav.faq': 'FAQ', 'nav.dl': 'Download',
+      'hero.free': 'Free', 'hero.badge': 'Made in Brazil, for streamers',
+      'hero.h1a': 'Read your', 'hero.h1b': 'chat without leaving the game.',
+      'hero.lead': 'A transparent window on top of your screen that only you can see. No second monitor, no alt-tab, and no chat left waiting.',
+      'hero.dl': 'Download for Windows', 'hero.support': 'Support the project',
+      'hero.meta': '6 MB, Windows 10 and 11, no install.', 'hero.versions': 'See all versions',
+      'try.tag': 'Edit mode', 'try.font': 'Text', 'try.bg': 'Background',
+      'try.hint': 'Go ahead: turn on edit mode, drag the chat and pull the dot in the corner.',
       'how.h2': 'Made for streaming with a single monitor.',
       'how.p': 'Reading chat on your phone mid-match does not work. Chat na Tela puts the messages in a corner of your screen and stays out of your way.',
       'how.c1t': 'No alt-tab', 'how.c1p': 'Chat sits in a corner, on top of the game. You read it without taking your eyes off the match.',
       'how.c2t': 'Clicks go to the game', 'how.c2p': 'The window is transparent and ignores the mouse. It is like it is not even there.',
       'how.c3t': 'Only you see it', 'how.c3p': 'Chat does not show up in your OBS capture. Your viewers still see just the game.',
-      'feat.h2': 'Every chat in one place.',
-      'feat.p': 'No login and no API key. Just type your channel name.',
+      'feat.h2': 'Every chat in one place.', 'feat.p': 'No login and no API key. Just type your channel name.',
       'feat.1t': 'Emotes', 'feat.1p': 'Native ones plus 7TV, BTTV and FFZ, animated or static.',
       'feat.2t': 'Your way', 'feat.2p': 'Size, position, font, colors, transparency and corner radius.',
       'feat.3t': 'Quick edit', 'feat.3p': '<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd> and you drag, resize and snap it to a corner.',
@@ -524,20 +594,18 @@ footer a:hover { color: var(--text); }
       'about.p1': 'Hi, I am <strong>Thyan</strong>. I stream and I code, and I built Chat na Tela because I needed it myself: I played on a single monitor and kept missing chat.',
       'about.p2': 'It is a personal, free project made in Brazil. The app, the updates and this website are all made by me.',
       'about.p3': 'The code is open and every version lives on GitHub, with what changed in each one.',
-      'about.gh': 'Versions on GitHub',
-      'about.f1': 'free, no ads, no account', 'about.f2': 'one file, nothing to install', 'about.f3': 'platforms in one chat', 'about.f4': 'made in Brazil, open to everyone',
+      'about.l1': 'Creator and only dev of Chat na Tela', 'about.l2': 'Brazil', 'about.gh': 'Versions on GitHub',
       'sup.h2': 'Want to support the project?',
       'sup.p': 'Chat na Tela is and will stay free. Nothing here is required. But if the app helped you and you feel like giving back, any amount helps keep the project alive and updated.',
       'sup.note': 'Pix only works with a Brazilian bank account. Outside Brazil? The options below help just as much.',
-      'sup.otherT': 'Other ways to help that matter a lot:',
+      'sup.otherT': 'Other ways to help that matter a lot',
       'sup.o1': 'Star the project on <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>',
       'sup.o2': 'Send the app to a friend who streams',
       'sup.o3': 'Tag <a href="https://instagram.com/ri.thyan">@ri.thyan</a> when you use it on stream',
-      'sup.free': 'Pix • any amount',
-      'sup.copy': 'Copy Pix code',
+      'sup.free': 'Pix, any amount', 'sup.copy': 'Copy Pix code',
       'sup.how': 'Open your bank app, go to Pix and scan the QR code or paste the code. The name shown is <b>Rithyan Araujo</b>, which is me.',
       'sup.qrAlt': 'Pix QR code to support Chat na Tela',
-      'faq.h2': 'FAQ',
+      'faq.h2': 'Questions',
       'faq.1q': 'Windows said "Windows protected your PC". Is it safe?',
       'faq.1a': 'That warning shows up because the app does not have a digital signature yet, which is paid. Click <b>More info</b> and then <b>Run anyway</b>. The code is open on <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>, and the file is built automatically from it.',
       'faq.2q': 'Does the chat show up on my stream?',
@@ -550,40 +618,35 @@ footer a:hover { color: var(--text); }
       'faq.5a': 'No. The app only reads the public chat of the channel you enter. Nothing is sent to any project server.',
       'faq.6q': 'Where do I find new versions?',
       'faq.6a': 'Every version is on the <a href="https://github.com/Thyanri/chat-na-tela/releases">GitHub releases page</a>, with what changed in each one. The download button on this site always gets the latest.',
-      'faq.7q': 'Is there a Mac or phone version?',
-      'faq.7a': 'For now it is Windows 10 and 11 only.',
+      'faq.7q': 'Is there a Mac or phone version?', 'faq.7a': 'For now it is Windows 10 and 11 only.',
       'final.h2': 'Stop reading chat on your phone.',
       'final.p': 'Download Chat na Tela and keep chat in the corner of your screen, your way.',
-      'foot.by': 'Made by Thyan • <a href="https://instagram.com/ri.thyan">@ri.thyan</a>',
+      'foot.by': 'Made by Thyan, <a href="https://instagram.com/ri.thyan">@ri.thyan</a>',
       'foot.versions': 'Versions', 'foot.privacy': 'Privacy', 'foot.license': 'License'
     },
     es: {
       _title: 'Chat na Tela: el chat de tu stream encima del juego',
       _desc: 'App gratis que muestra el chat de Twitch, YouTube, Kick y TikTok en una ventana transparente encima del juego. Sin segundo monitor, sin alt-tab. Solo tú lo ves.',
-      _copied: '¡Código Pix copiado!',
+      _copied: 'Código Pix copiado. ¡Muchas gracias!',
       _copyFail: 'No se pudo copiar. Usa el código QR.',
-      _done: 'Listo',
+      _edit: 'Modo edición', _done: 'Listo',
       _msgs: ['¡bienvenidos al stream!', 'qué jugada tan brutal', 'vengo de tiktok', 'por fin leo el chat sin alt-tab', 'GG, qué clutch', '¡mándame un saludo!', 'primera vez aquí, qué overlay tan bonito', 'síganlo en tiktok también', 'jajaja no se lo creyó'],
       _amt: '$5.00',
       skip: 'Saltar al contenido',
-      'nav.how': 'Cómo funciona', 'nav.features': 'Funciones', 'nav.about': 'Sobre', 'nav.support': 'Apoyar', 'nav.faq': 'Dudas', 'nav.dl': 'Descargar gratis',
-      'hero.eyebrow': 'Gratis para streamers',
-      'hero.h1': 'El chat de tu stream <em>encima del juego.</em>',
-      'hero.lead': 'Sin segundo monitor y sin alt-tab. Twitch, YouTube, Kick y TikTok en una ventana transparente que solo tú ves.',
-      'hero.dl': 'Descargar para Windows',
-      'hero.support': 'Apoyar el proyecto',
-      'hero.meta': '6 MB • Windows 10 y 11 • sin instalación',
-      'hero.versions': 'todas las versiones',
-      'try.tag': 'Modo edición',
-      'try.hint': 'Pruébalo aquí: activa el modo edición, arrastra el chat y tira de la esquina para cambiar el tamaño.',
-      'try.edit': 'Modo edición', 'try.font': 'Letra', 'try.bg': 'Fondo',
+      'nav.how': 'Cómo funciona', 'nav.features': 'Funciones', 'nav.about': 'Sobre', 'nav.support': 'Apoyar', 'nav.faq': 'Dudas', 'nav.dl': 'Descargar',
+      'hero.free': 'Gratis', 'hero.badge': 'Hecho en Brasil, para streamers',
+      'hero.h1a': 'Lee el chat de', 'hero.h1b': 'sin salir del juego.',
+      'hero.lead': 'Una ventana transparente encima de tu pantalla que solo tú ves. Sin segundo monitor, sin alt-tab y sin dejar a tu chat esperando.',
+      'hero.dl': 'Descargar para Windows', 'hero.support': 'Apoyar el proyecto',
+      'hero.meta': '6 MB, Windows 10 y 11, sin instalación.', 'hero.versions': 'Ver todas las versiones',
+      'try.tag': 'Modo edición', 'try.font': 'Letra', 'try.bg': 'Fondo',
+      'try.hint': 'Adelante: activa el modo edición, arrastra el chat y tira del punto de la esquina.',
       'how.h2': 'Hecho para quien hace stream con un solo monitor.',
       'how.p': 'Leer el chat en el celular en medio de la partida no funciona. Chat na Tela pone los mensajes en una esquina de la pantalla y no estorba.',
       'how.c1t': 'Sin alt-tab', 'how.c1p': 'El chat queda en una esquina, encima del juego. Lo lees sin quitar la vista de la partida.',
       'how.c2t': 'El clic va al juego', 'how.c2p': 'La ventana es transparente e ignora el mouse. Es como si no estuviera ahí.',
       'how.c3t': 'Solo tú lo ves', 'how.c3p': 'El chat no aparece en la captura de OBS. Tus viewers siguen viendo solo el juego.',
-      'feat.h2': 'Todos los chats en uno.',
-      'feat.p': 'Sin login y sin clave de API. Solo escribe el nombre de tu canal.',
+      'feat.h2': 'Todos los chats en uno.', 'feat.p': 'Sin login y sin clave de API. Solo escribe el nombre de tu canal.',
       'feat.1t': 'Emotes', 'feat.1p': 'Los de la plataforma y los de 7TV, BTTV y FFZ, animados o fijos.',
       'feat.2t': 'A tu manera', 'feat.2p': 'Tamaño, posición, fuente, colores, transparencia y bordes redondeados.',
       'feat.3t': 'Edición rápida', 'feat.3p': '<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd> y arrastras, cambias el tamaño y lo pegas a una esquina.',
@@ -601,17 +664,15 @@ footer a:hover { color: var(--text); }
       'about.p1': 'Hola, soy <strong>Thyan</strong>. Hago streams y programo, y creé Chat na Tela porque yo mismo lo necesitaba: jugaba con un solo monitor y me perdía el chat todo el tiempo.',
       'about.p2': 'Es un proyecto personal, gratuito y hecho en Brasil. La app, las actualizaciones y este sitio los hago yo.',
       'about.p3': 'El código es abierto y todas las versiones están en GitHub, con lo que cambió en cada una.',
-      'about.gh': 'Versiones en GitHub',
-      'about.f1': 'gratis, sin anuncios y sin cuenta', 'about.f2': 'un archivo, sin instalar nada', 'about.f3': 'plataformas en el mismo chat', 'about.f4': 'hecho en Brasil, abierto para todos',
+      'about.l1': 'Creador y único dev de Chat na Tela', 'about.l2': 'Brasil', 'about.gh': 'Versiones en GitHub',
       'sup.h2': '¿Quieres apoyar el proyecto?',
       'sup.p': 'Chat na Tela es y seguirá siendo gratis. Nada aquí es obligatorio. Pero si la app te ayudó y te nace dar una mano, cualquier monto ayuda a mantener el proyecto vivo y con actualizaciones.',
       'sup.note': 'Pix solo funciona con una cuenta bancaria de Brasil. ¿Estás fuera de Brasil? Las opciones de abajo ayudan igual.',
-      'sup.otherT': 'Otras formas de ayudar que cuentan mucho:',
+      'sup.otherT': 'Otras formas de ayudar que cuentan mucho',
       'sup.o1': 'Dale una estrella en <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>',
       'sup.o2': 'Comparte la app con un amigo que hace stream',
       'sup.o3': 'Etiqueta a <a href="https://instagram.com/ri.thyan">@ri.thyan</a> cuando la uses en tu stream',
-      'sup.free': 'Pix • monto libre',
-      'sup.copy': 'Copiar código Pix',
+      'sup.free': 'Pix, monto libre', 'sup.copy': 'Copiar código Pix',
       'sup.how': 'Abre la app de tu banco, ve a Pix y escanea el QR o pega el código. El nombre que aparece es <b>Rithyan Araujo</b>, que soy yo.',
       'sup.qrAlt': 'Código QR de Pix para apoyar Chat na Tela',
       'faq.h2': 'Dudas',
@@ -627,62 +688,72 @@ footer a:hover { color: var(--text); }
       'faq.5a': 'No. La app solo lee el chat público del canal que pongas. No se envía nada a ningún servidor del proyecto.',
       'faq.6q': '¿Dónde veo las versiones nuevas?',
       'faq.6a': 'Todas las versiones están en la <a href="https://github.com/Thyanri/chat-na-tela/releases">página de versiones en GitHub</a>, con lo que cambió en cada una. El botón de descarga de este sitio siempre baja la más reciente.',
-      'faq.7q': '¿Hay versión para Mac o celular?',
-      'faq.7a': 'Por ahora solo para Windows 10 y 11.',
+      'faq.7q': '¿Hay versión para Mac o celular?', 'faq.7a': 'Por ahora solo para Windows 10 y 11.',
       'final.h2': 'Deja de leer el chat en el celular.',
       'final.p': 'Descarga Chat na Tela y deja el chat en una esquina de la pantalla, a tu manera.',
-      'foot.by': 'Hecho por Thyan • <a href="https://instagram.com/ri.thyan">@ri.thyan</a>',
+      'foot.by': 'Hecho por Thyan, <a href="https://instagram.com/ri.thyan">@ri.thyan</a>',
       'foot.versions': 'Versiones', 'foot.privacy': 'Privacidad', 'foot.license': 'Licencia'
     }
   };
 
+  /* i18n */
   var els = document.querySelectorAll('[data-i]');
   var altEls = document.querySelectorAll('[data-i-alt]');
   var PT = {};
   els.forEach(function (el) { PT[el.getAttribute('data-i')] = el.innerHTML; });
-  PT['setup.alt'] = 'Tela de configurações do Chat na Tela, com prévia do chat e os campos de canal da Twitch, YouTube, Kick e TikTok';
-  PT['sup.qrAlt'] = 'QR code do Pix para apoiar o Chat na Tela';
-  PT['sup.note'] = '';
   var lang = 'pt';
-
-  function t(key) {
+  function t(k) {
     var d = T[lang];
-    return (d && d[key] != null) ? d[key] : (T.pt[key] != null ? T.pt[key] : PT[key]);
+    if (d && d[k] != null) return d[k];
+    if (T.pt[k] != null) return T.pt[k];
+    return PT[k];
   }
-
+  var pill = document.querySelector('.langs .pill');
+  var langBtns = document.querySelectorAll('.langs button');
   function setLang(l, save) {
     if (!T[l]) l = 'pt';
     lang = l;
     document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
     els.forEach(function (el) {
       var k = el.getAttribute('data-i');
-      var v = l === 'pt' ? PT[k] : t(k);
+      var v = l === 'pt' ? (T.pt[k] != null ? T.pt[k] : PT[k]) : t(k);
       if (v != null) el.innerHTML = v;
     });
-    altEls.forEach(function (el) { el.alt = l === 'pt' ? PT[el.getAttribute('data-i-alt')] : t(el.getAttribute('data-i-alt')); });
+    altEls.forEach(function (el) { el.alt = t(el.getAttribute('data-i-alt')); });
     document.title = t('_title');
     var md = document.querySelector('meta[name="description"]');
     if (md) md.content = t('_desc');
-    document.querySelectorAll('.langs button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    langBtns.forEach(function (b, i) {
+      var on = b.getAttribute('data-lang') === l;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) pill.style.transform = 'translateX(' + (i * 36) + 'px)';
     });
-    syncEditLabel();
+    syncEdit();
     if (save) { try { localStorage.setItem('cnt.lang', l); } catch (e) {} }
   }
+  langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
 
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
-  });
+  /* rotating platform word (React Bits style) */
+  var rot = document.getElementById('rot');
+  if (rot && !reduce) {
+    var words = rot.children, ri = 0;
+    setInterval(function () {
+      var cur = words[ri], next = words[(ri + 1) % words.length];
+      cur.className = 'out';
+      next.className = '';
+      setTimeout(function () { cur.className = 'wait'; }, 600);
+      ri = (ri + 1) % words.length;
+    }, 2400);
+  }
 
   /* demo chat */
-  var P = { twitch: ['T', '#9146FF', '#fff'], youtube: ['Y', '#FF0033', '#fff'], kick: ['K', '#53FC18', '#0b0b0b'], tiktok: ['♪', '#111', '#25F4EE'] };
+  var P = { twitch: ['T', '#9146FF', '#fff'], youtube: ['Y', '#FF0033', '#fff'], kick: ['K', '#53FC18', '#102000'], tiktok: ['♪', '#1d1530', '#25F4EE'] };
   var WHO = [
-    ['twitch', 'ModDoCanal', '#3BD16F'], ['youtube', 'PixelPanda', '#FF9F6B'], ['tiktok', 'luana.tt', '#8FB0FF'],
-    ['kick', 'ana_gamer', '#FF8AD0', 'hl'], ['twitch', 'vip_do_role', '#E5B83A'], ['youtube', 'Caio', '#7CB8FF', 'amt'],
-    ['kick', 'rafa_k', '#9BE37A'], ['tiktok', 'bia.gamer', '#FF9ECF'], ['twitch', 'zezin', '#C792FF']
+    ['twitch', 'ModDoCanal', '#6ee7a0'], ['youtube', 'PixelPanda', '#ffb38a'], ['tiktok', 'luana.tt', '#9ab8ff'],
+    ['kick', 'ana_gamer', '#ff9ed8', 'hl'], ['twitch', 'vip_do_role', '#f2cf63'], ['youtube', 'Caio', '#8cc4ff', 'amt'],
+    ['kick', 'rafa_k', '#a8ec8a'], ['tiktok', 'bia.gamer', '#ffb0d9'], ['twitch', 'zezin', '#d3a8ff']
   ];
-  var box = document.getElementById('demo-chat');
-  var n = 0;
+  var box = document.getElementById('demo-chat'), n = 0;
   function add() {
     var idx = n++ % WHO.length, w = WHO[idx], p = P[w[0]];
     var row = document.createElement('div');
@@ -703,26 +774,17 @@ footer a:hover { color: var(--text); }
   }
 
   /* playground */
-  var screen = document.getElementById('screen');
-  var ov = document.getElementById('overlay');
-  var grip = document.getElementById('grip');
-  var editBtn = document.getElementById('edit');
+  var screen = document.getElementById('screen'), ov = document.getElementById('overlay'), grip = document.getElementById('grip'), editBtn = document.getElementById('edit');
   var editing = false;
-
-  function syncEditLabel() {
-    var span = editBtn;
-    span.textContent = editing ? t('_done') : (lang === 'pt' ? PT['try.edit'] : t('try.edit'));
-  }
+  function syncEdit() { editBtn.textContent = editing ? t('_done') : t('_edit'); }
   editBtn.addEventListener('click', function () {
     editing = !editing;
     screen.classList.toggle('editing', editing);
     editBtn.setAttribute('aria-pressed', editing ? 'true' : 'false');
-    syncEditLabel();
+    syncEdit();
   });
-
   document.getElementById('fs').addEventListener('input', function (e) { screen.style.setProperty('--fs', e.target.value + 'px'); });
   document.getElementById('bga').addEventListener('input', function (e) { screen.style.setProperty('--bgA', (e.target.value / 100).toFixed(2)); });
-
   var drag = null;
   function pct(v, total) { return v / total * 100; }
   function start(e, mode) {
@@ -736,15 +798,11 @@ footer a:hover { color: var(--text); }
     if (!drag) return;
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y, s = drag.s;
     if (drag.mode === 'move') {
-      var l = Math.max(0, Math.min(s.width - drag.w, drag.l + dx));
-      var tp = Math.max(0, Math.min(s.height - drag.h, drag.t + dy));
-      ov.style.left = pct(l, s.width) + '%';
-      ov.style.top = pct(tp, s.height) + '%';
+      ov.style.left = pct(Math.max(0, Math.min(s.width - drag.w, drag.l + dx)), s.width) + '%';
+      ov.style.top = pct(Math.max(0, Math.min(s.height - drag.h, drag.t + dy)), s.height) + '%';
     } else {
-      var w = Math.max(110, Math.min(s.width - drag.l, drag.w + dx));
-      var h = Math.max(70, Math.min(s.height - drag.t, drag.h + dy));
-      ov.style.width = pct(w, s.width) + '%';
-      ov.style.height = pct(h, s.height) + '%';
+      ov.style.width = pct(Math.max(110, Math.min(s.width - drag.l, drag.w + dx)), s.width) + '%';
+      ov.style.height = pct(Math.max(70, Math.min(s.height - drag.t, drag.h + dy)), s.height) + '%';
     }
   }
   function end() { drag = null; }
@@ -754,11 +812,45 @@ footer a:hover { color: var(--text); }
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', end);
 
-  /* pix */
+  /* feature feed: messages arrive once (Magic UI animated list) */
+  var feed = document.getElementById('feed');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { feed.classList.add('seen'); io.disconnect(); } });
+    }, { threshold: 0.2 });
+    io.observe(feed);
+  } else feed.classList.add('seen');
+
+  /* faq: smooth open and close */
+  document.querySelectorAll('.qa').forEach(function (d) {
+    var sum = d.querySelector('summary'), ans = d.querySelector('.ans');
+    sum.addEventListener('click', function (e) {
+      if (reduce || !ans.animate) return;
+      e.preventDefault();
+      if (d.open) {
+        var h = ans.offsetHeight;
+        ans.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = function () { d.open = false; };
+      } else {
+        d.open = true;
+        var h2 = ans.offsetHeight;
+        ans.animate([{ height: '0px', opacity: 0 }, { height: h2 + 'px', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+    });
+  });
+
+  /* spotlight on the pix card (Aceternity) */
+  var pc = document.getElementById('pixcard');
+  pc.addEventListener('pointermove', function (e) {
+    var r = pc.getBoundingClientRect();
+    pc.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    pc.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* pix copy */
   var toast = document.getElementById('toast'), tt;
   function showToast(msg) {
     toast.textContent = msg; toast.classList.add('on');
-    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2600);
   }
   document.getElementById('copy-pix').addEventListener('click', function () {
     function fallback() {
@@ -770,9 +862,8 @@ footer a:hover { color: var(--text); }
       document.body.removeChild(ta);
       showToast(ok ? t('_copied') : t('_copyFail'));
     }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(PIX).then(function () { showToast(t('_copied')); }, fallback);
-    } else fallback();
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(PIX).then(function () { showToast(t('_copied')); }, fallback);
+    else fallback();
   });
 
   /* start */
@@ -781,12 +872,12 @@ footer a:hover { color: var(--text); }
     var q = new URLSearchParams(location.search).get('lang');
     var saved = localStorage.getItem('cnt.lang');
     var nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
-    initial = (q && T[q]) ? q : (saved && T[saved]) ? saved : (T[nav] ? nav : (nav === 'pt' ? 'pt' : 'en'));
+    initial = (q && T[q]) ? q : (saved && T[saved]) ? saved : (T[nav] ? nav : 'en');
   } catch (e) {}
   setLang(initial, false);
   for (var k = 0; k < 6; k++) add();
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) setInterval(add, 1800);
+  if (!reduce) setInterval(add, 1900);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('ready'); }); });
 })();
 </script>
 </body>
