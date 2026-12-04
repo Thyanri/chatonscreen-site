@@ -122,7 +122,16 @@ header.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; pointer
 .rot span { grid-area: 1 / 1; justify-self: center; white-space: nowrap; transition: opacity .55s var(--ease), transform .55s var(--ease), filter .55s var(--ease); }
 .rot span.out { opacity: 0; transform: translateY(-0.35em); filter: blur(8px); }
 .rot span.wait { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
-.rot span::after { content: ''; display: block; height: .09em; margin-top: -.06em; border-radius: 9px; background: var(--c, var(--lav)); opacity: .9; }
+.rot span::after { content: ''; display: block; height: .09em; margin-top: -.06em; border-radius: 9px; background: var(--c, var(--lav)); opacity: .9; transform-origin: left; }
+.rot span:not(.wait):not(.out)::after { animation: underline .7s var(--ease) both; }
+@keyframes underline { from { transform: scaleX(0); } }
+.art { display: inline-block; transition: opacity .3s var(--ease); }
+.art.fade { opacity: 0; }
+.art:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rot span, .rot span.out, .rot span.wait { transform: none; filter: none; transition: opacity .6s linear; }
+  .rot span::after { animation: none !important; }
+}
 .hero .lead { font-size: var(--t-md); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: var(--s5) auto 0; }
 .cta { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: center; margin-top: var(--s6); }
 .hero p { margin-left: auto; margin-right: auto; }
@@ -335,7 +344,7 @@ footer a:hover { color: var(--text); }
     <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
       <span class="badge in" style="--d:0"><b data-i="hero.free">Grátis</b><span data-i="hero.badge">Feito no Brasil, pra quem faz live</span></span>
-      <h1 class="in" style="--d:1"><span data-i="hero.h1a">Leia o chat da</span> <span class="rot" id="rot" aria-hidden="true"><span style="--c:#a87bff">Twitch</span><span class="wait" style="--c:#ff4d6d">YouTube</span><span class="wait" style="--c:#53fc18">Kick</span><span class="wait" style="--c:#25f4ee">TikTok</span></span><span class="sr" style="position:absolute;left:-9999px">Twitch, YouTube, Kick, TikTok</span> <span data-i="hero.h1b">sem sair do jogo.</span></h1>
+      <h1 class="in" style="--d:1"><span data-i="hero.h1a">Leia o chat</span> <span class="art" id="art">da</span> <span class="rot" id="rot" aria-hidden="true"><span style="--c:#a87bff">Twitch</span><span class="wait" style="--c:#ff4d6d">YouTube</span><span class="wait" style="--c:#53fc18">Kick</span><span class="wait" style="--c:#25f4ee">TikTok</span></span><span class="sr" style="position:absolute;left:-9999px">Twitch, YouTube, Kick, TikTok</span> <span data-i="hero.h1b">sem sair do jogo.</span></h1>
       <p class="lead in" style="--d:2" data-i="hero.lead">Uma janela transparente por cima da tela, que só você vê. Sem segundo monitor, sem alt-tab e sem deixar seu chat esperando.</p>
       <div class="cta in" style="--d:3">
         <a class="btn shimmer" href="https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe">
@@ -723,6 +732,7 @@ footer a:hover { color: var(--text); }
     document.title = t('_title');
     var md = document.querySelector('meta[name="description"]');
     if (md) md.content = t('_desc');
+    if (window.__cntSetArt) window.__cntSetArt();
     langBtns.forEach(function (b, i) {
       var on = b.getAttribute('data-lang') === l;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -735,15 +745,30 @@ footer a:hover { color: var(--text); }
 
   /* rotating platform word (React Bits style) */
   var rot = document.getElementById('rot');
-  if (rot && !reduce) {
-    var words = rot.children, ri = 0;
+  var art = document.getElementById('art');
+  /* article before the platform name, per language (pt: da Twitch, do YouTube...) */
+  var ARTS = { pt: ['da', 'do', 'do', 'do'], en: ['', '', '', ''], es: ['', '', '', ''] };
+  var ri = 0;
+  function setArt(i, animate) {
+    if (!art) return;
+    var t = (ARTS[lang] || ARTS.pt)[i];
+    if (art.textContent === t) return;
+    if (!animate) { art.textContent = t; return; }
+    art.classList.add('fade');
+    setTimeout(function () { art.textContent = t; art.classList.remove('fade'); }, 300);
+  }
+  window.__cntSetArt = function () { setArt(ri, false); };
+  setArt(0, false);
+  if (rot) {
+    var words = rot.children;
     setInterval(function () {
       var cur = words[ri], next = words[(ri + 1) % words.length];
       cur.className = 'out';
       next.className = '';
       setTimeout(function () { cur.className = 'wait'; }, 600);
       ri = (ri + 1) % words.length;
-    }, 2400);
+      setArt(ri, true);
+    }, reduce ? 3200 : 2400);
   }
 
   /* demo chat */
