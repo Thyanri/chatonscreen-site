@@ -3,15 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat na Tela: o chat da live por cima do jogo</title>
-<meta name="description" content="App grátis que mostra o chat da Twitch, YouTube, Kick e TikTok numa janela transparente por cima do jogo. Sem segundo monitor, sem alt-tab. Só você vê.">
+<title>Chat na Tela: chat da live na tela, por cima do jogo (grátis)</title>
+<meta name="description" content="Programa grátis para ver o chat da Twitch, YouTube, Kick e TikTok na tela, por cima do jogo, sem segundo monitor. Overlay de chat transparente para Windows que só você vê.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://chatonscreen.xyz/">
+<link rel="alternate" hreflang="pt-BR" href="https://chatonscreen.xyz/">
+<link rel="alternate" hreflang="en" href="https://chatonscreen.xyz/?lang=en">
+<link rel="alternate" hreflang="es" href="https://chatonscreen.xyz/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://chatonscreen.xyz/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Chat na Tela">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta property="og:url" content="https://chatonscreen.xyz/">
-<meta property="og:title" content="Chat na Tela: o chat da live por cima do jogo">
+<meta property="og:title" content="Chat na Tela: chat da live na tela, por cima do jogo (grátis)">
 <meta property="og:description" content="Twitch, YouTube, Kick e TikTok numa janela transparente por cima do jogo. Grátis, 6 MB, só você vê.">
 <meta property="og:image" content="https://chatonscreen.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chat na Tela: chat da live por cima do jogo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chat na Tela: chat da live na tela, por cima do jogo (grátis)">
+<meta name="twitter:description" content="Twitch, YouTube, Kick e TikTok numa janela transparente por cima do jogo. Grátis, 6 MB, só você vê.">
+<meta name="twitter:image" content="https://chatonscreen.xyz/og.png">
+<meta name="application-name" content="Chat na Tela">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chat na Tela", "alternateName": ["Chat on Screen", "Chat na Tela overlay"], "description": "Programa grátis para ver o chat da Twitch, YouTube, Kick e TikTok na tela, por cima do jogo, sem segundo monitor. Overlay de chat transparente para Windows que só você vê.", "url": "https://chatonscreen.xyz/", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Stream chat overlay", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "2.1.0", "fileSize": "6 MB", "inLanguage": ["pt-BR", "en", "es"], "downloadUrl": "https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe", "image": "https://chatonscreen.xyz/og.png", "screenshot": "https://chatonscreen.xyz/configuracoes.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "featureList": ["Chat da Twitch, YouTube, Kick e TikTok juntos", "Janela transparente por cima do jogo", "Escondido da captura do OBS", "Emotes 7TV, BTTV e FFZ", "Funciona em jogos em tela cheia"], "author": {"@type": "Person", "name": "Thyan", "url": "https://github.com/Thyanri"}, "codeRepository": "https://github.com/Thyanri/chat-na-tela"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como ver o chat da live sem segundo monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Abra o Chat na Tela, coloque o nome do seu canal e o chat aparece numa janela transparente por cima do jogo. Você lê as mensagens sem alt-tab e sem segundo monitor, e o clique continua indo pro jogo."}}, {"@type": "Question", "name": "O chat aparece na minha live?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Por padrão o Chat na Tela fica escondido da captura de tela do OBS, então só você vê."}}, {"@type": "Question", "name": "Funciona com jogo em tela cheia?", "acceptedAnswer": {"@type": "Answer", "text": "Na maioria dos jogos, sim, com a opção Ficar por cima de jogos em tela cheia. Jogos que trocam a resolução da tela precisam do modo tela cheia em janela (sem bordas)."}}, {"@type": "Question", "name": "É grátis mesmo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, para uso pessoal. Apoiar com Pix é opcional."}}, {"@type": "Question", "name": "Precisa de login ou de senha da minha conta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O app só lê o chat público do canal que você informar."}}, {"@type": "Question", "name": "Tem para Mac ou celular?", "acceptedAnswer": {"@type": "Answer", "text": "Por enquanto só para Windows 10 e 11."}}]}]</script>
 <meta name="theme-color" content="#1a1424">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -320,7 +337,7 @@ footer a:hover { color: var(--text); }
 <header class="nav">
   <div class="wrapper">
     <div class="bar">
-      <a class="brand" href="#"><img src="icon-192.png" alt="" width="30" height="30"><span>Chat na Tela</span></a>
+      <a class="brand" href="#"><img src="icon-192.png" alt="Chat na Tela" width="30" height="30"><span>Chat na Tela</span></a>
       <nav aria-label="Menu">
         <a href="#como-funciona" data-i="nav.how">Como funciona</a>
         <a href="#recursos" data-i="nav.features">Recursos</a>
@@ -505,6 +522,7 @@ footer a:hover { color: var(--text); }
     <div class="wrap grid">
       <h2 class="c4 sticky" data-i="faq.h2">Dúvidas</h2>
       <div class="faq s5">
+        <details class="qa"><summary><span data-i="faq.0q">Como ver o chat da live sem segundo monitor?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.0a">Abra o Chat na Tela, coloque o nome do seu canal e o chat aparece numa <b>janela transparente por cima do jogo</b>. Você lê as mensagens sem alt-tab e sem segundo monitor, e o clique continua indo pro jogo. Funciona com Twitch, YouTube, Kick e TikTok ao mesmo tempo.</div></details>
         <details class="qa"><summary><span data-i="faq.1q">O Windows mostrou "O Windows protegeu o computador". É seguro?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.1a">Esse aviso aparece porque o app ainda não tem assinatura digital, que é paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O código é aberto no <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>, e o arquivo é gerado automaticamente a partir dele.</div></details>
         <details class="qa"><summary><span data-i="faq.2q">O chat aparece na minha live?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.2a">Não. Por padrão o Chat na Tela fica escondido da captura de tela do OBS, então só você vê. Dá para desligar isso nas configurações se você quiser.</div></details>
         <details class="qa"><summary><span data-i="faq.3q">Funciona com jogo em tela cheia?</span><span class="x" aria-hidden="true"></span></summary><div class="ans" data-i="faq.3a">Na maioria dos jogos, sim. Ligue <b>Ficar por cima de jogos em tela cheia</b> em Configurações, na parte Janela do chat. Jogos que trocam a resolução da tela (como o CS2 em 4:3) não deixam nenhuma janela aparecer por cima; nesses, use <b>tela cheia em janela</b> (sem bordas).</div></details>
@@ -552,8 +570,8 @@ footer a:hover { color: var(--text); }
 
   var T = {
     pt: {
-      _title: 'Chat na Tela: o chat da live por cima do jogo',
-      _desc: 'App grátis que mostra o chat da Twitch, YouTube, Kick e TikTok numa janela transparente por cima do jogo. Sem segundo monitor, sem alt-tab. Só você vê.',
+      _title: 'Chat na Tela: chat da live na tela, por cima do jogo (grátis)',
+      _desc: 'Programa grátis para ver o chat da Twitch, YouTube, Kick e TikTok na tela, por cima do jogo, sem segundo monitor. Overlay de chat transparente para Windows que só você vê.',
       _copied: 'Código Pix copiado. Valeu demais!',
       _copyFail: 'Não deu pra copiar. Use o QR code.',
       _edit: 'Modo edição', _done: 'Pronto',
@@ -564,8 +582,8 @@ footer a:hover { color: var(--text); }
       'sup.note': ''
     },
     en: {
-      _title: 'Chat na Tela: your stream chat on top of your game',
-      _desc: 'Free app that shows your Twitch, YouTube, Kick and TikTok chat in a transparent window on top of your game. No second monitor, no alt-tab. Only you see it.',
+      _title: 'Chat na Tela: free stream chat overlay on top of your game',
+      _desc: 'Free Windows app that shows your Twitch, YouTube, Kick and TikTok chat on screen, on top of your game, without a second monitor. A transparent chat overlay only you can see.',
       _copied: 'Pix code copied. Thank you so much!',
       _copyFail: 'Could not copy. Use the QR code.',
       _edit: 'Edit mode', _done: 'Done',
@@ -615,6 +633,8 @@ footer a:hover { color: var(--text); }
       'sup.how': 'Open your bank app, go to Pix and scan the QR code or paste the code. The name shown is <b>Rithyan Araujo</b>, which is me.',
       'sup.qrAlt': 'Pix QR code to support Chat na Tela',
       'faq.h2': 'Questions',
+      'faq.0q': 'How do I see my stream chat without a second monitor?',
+      'faq.0a': 'Open Chat na Tela, type your channel name and the chat shows up in a <b>transparent window on top of your game</b>. You read messages with no alt-tab and no second monitor, and your clicks still go to the game. It works with Twitch, YouTube, Kick and TikTok at the same time.',
       'faq.1q': 'Windows said "Windows protected your PC". Is it safe?',
       'faq.1a': 'That warning shows up because the app does not have a digital signature yet, which is paid. Click <b>More info</b> and then <b>Run anyway</b>. The code is open on <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a>, and the file is built automatically from it.',
       'faq.2q': 'Does the chat show up on my stream?',
@@ -634,8 +654,8 @@ footer a:hover { color: var(--text); }
       'foot.versions': 'Versions', 'foot.privacy': 'Privacy', 'foot.license': 'License'
     },
     es: {
-      _title: 'Chat na Tela: el chat de tu stream encima del juego',
-      _desc: 'App gratis que muestra el chat de Twitch, YouTube, Kick y TikTok en una ventana transparente encima del juego. Sin segundo monitor, sin alt-tab. Solo tú lo ves.',
+      _title: 'Chat na Tela: chat del stream en pantalla, encima del juego (gratis)',
+      _desc: 'Programa gratis para ver el chat de Twitch, YouTube, Kick y TikTok en pantalla, encima del juego, sin segundo monitor. Overlay de chat transparente para Windows que solo tú ves.',
       _copied: 'Código Pix copiado. ¡Muchas gracias!',
       _copyFail: 'No se pudo copiar. Usa el código QR.',
       _edit: 'Modo edición', _done: 'Listo',
@@ -685,6 +705,8 @@ footer a:hover { color: var(--text); }
       'sup.how': 'Abre la app de tu banco, ve a Pix y escanea el QR o pega el código. El nombre que aparece es <b>Rithyan Araujo</b>, que soy yo.',
       'sup.qrAlt': 'Código QR de Pix para apoyar Chat na Tela',
       'faq.h2': 'Dudas',
+      'faq.0q': '¿Cómo veo el chat del stream sin segundo monitor?',
+      'faq.0a': 'Abre Chat na Tela, escribe el nombre de tu canal y el chat aparece en una <b>ventana transparente encima del juego</b>. Lees los mensajes sin alt-tab y sin segundo monitor, y tus clics siguen yendo al juego. Funciona con Twitch, YouTube, Kick y TikTok al mismo tiempo.',
       'faq.1q': 'Windows mostró "Windows protegió su PC". ¿Es seguro?',
       'faq.1a': 'Ese aviso aparece porque la app todavía no tiene firma digital, que es de pago. Haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. El código es abierto en <a href="https://github.com/Thyanri/chat-na-tela">GitHub</a> y el archivo se genera automáticamente a partir de él.',
       'faq.2q': '¿El chat aparece en mi stream?',
@@ -896,7 +918,15 @@ footer a:hover { color: var(--text); }
     var q = new URLSearchParams(location.search).get('lang');
     var saved = localStorage.getItem('cnt.lang');
     var nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
-    initial = (q && T[q]) ? q : (saved && T[saved]) ? saved : (T[nav] ? nav : 'en');
+    /* search engines read the address as is: / is Portuguese, ?lang=en and ?lang=es are the other two */
+    var bot = /bot|crawl|spider|slurp|lighthouse|bingpreview|facebookexternalhit|embedly/i.test(navigator.userAgent);
+    initial = (q && T[q]) ? q : bot ? 'pt' : (saved && T[saved]) ? saved : (T[nav] ? nav : 'en');
+    if (q && T[q] && q !== 'pt') {
+      var can = document.querySelector('link[rel="canonical"]');
+      if (can) can.href = 'https://chatonscreen.xyz/?lang=' + q;
+      var ogu = document.querySelector('meta[property="og:url"]');
+      if (ogu) ogu.content = can.href;
+    }
   } catch (e) {}
   setLang(initial, false);
   for (var k = 0; k < 6; k++) add();
