@@ -1,0 +1,37 @@
+# Chat na Tela
+
+> Chat na Tela (em inglês, Chat on Screen) é um programa grátis para Windows 10 e 11 que mostra o chat da live da Twitch, YouTube, Kick e TikTok LIVE numa janela transparente por cima do jogo. Serve para streamers que jogam com um monitor só: o chat fica na tela, o clique passa direto para o jogo e a janela não aparece na transmissão do OBS.
+
+Fatos principais:
+
+- Plataformas: Twitch, YouTube, Kick e TikTok LIVE, ao mesmo tempo, num chat só
+- Sistema: Windows 10 e 11. Não tem versão para Mac nem para celular
+- Tamanho: um arquivo .exe de cerca de 6 MB, sem instalação
+- Preço: grátis para uso pessoal. Doação por Pix é opcional
+- Privacidade: não pede login nem senha; lê só o chat público do canal informado; não coleta dados
+- Na live: fica escondido da captura de tela e de janela do OBS, então só o streamer vê
+- Tela cheia: com a opção "Ficar por cima de jogos em tela cheia", funciona na maioria dos jogos. Jogos que trocam a resolução da tela (como o CS2 em 4:3) precisam do modo tela cheia em janela (sem bordas)
+- Emotes: da própria plataforma, 7TV, BTTV e FFZ (inclusive os sobrepostos), cheermotes da Twitch e emojis
+- Personalização: tamanho, posição, cores, transparência, contorno, animação e qualquer fonte do PC ou do Google Fonts
+- Desempenho: em teste num PC gamer, menos de 1% da CPU com mensagens chegando e cerca de 250 MB de memória
+- Atalho: Ctrl Shift L entra no modo de edição para arrastar e redimensionar o chat
+- Versão atual: 2.1.0 (dezembro de 2026)
+- Criador: Thyan, desenvolvedor brasileiro
+- Código aberto no GitHub, licença PolyForm Noncommercial
+
+## Como usar
+
+1. Baixe o Chat-na-Tela.exe e abra
+2. Coloque o nome do canal nas plataformas em que você faz live
+3. Aperte Ctrl Shift L, posicione o chat e aperte Enter
+
+Se o Windows mostrar "O Windows protegeu o computador", clique em "Mais informações" e depois em "Executar assim mesmo". O aviso aparece porque o programa é novo e não tem assinatura paga.
+
+## Links
+
+- [Site oficial](https://chatonscreen.xyz/): explicação, demo interativa e dúvidas, em português
+- [Site em inglês](https://chatonscreen.xyz/?lang=en)
+- [Site em espanhol](https://chatonscreen.xyz/?lang=es)
+- [Baixar a versão mais recente](https://github.com/Thyanri/chat-na-tela/releases/latest/download/Chat-na-Tela.exe)
+- [Todas as versões e notas de lançamento](https://github.com/Thyanri/chat-na-tela/releases)
+- [Código-fonte no GitHub](https://github.com/Thyanri/chat-na-tela)
